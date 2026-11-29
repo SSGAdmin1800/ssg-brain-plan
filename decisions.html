@@ -31,7 +31,7 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sun 11/29 12:40 AM";
+const UPDATED="Sun 11/29 3:25 AM";
 // kind: block | soon | later | do
 const D=[
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
@@ -46,6 +46,9 @@ const D=[
  {id:'D24',kind:'later',t:'Sharing recordings outside SSG (clients): where should files live?',
   why:'v0.4 shares a SharePoint link to the file in the synced folder. It works for anyone at SSG with access to Public Folder, at no cost, with no new setup. Clients can\'t open it. For outside sharing: (a) Cloudflare R2 bucket with expiring links (about $0.015/GB-month; needs the Cloudflare token from Joe with R2 permission); or (b) SharePoint "anyone with the link" links (needs Joe to grant this app write consent in the Microsoft tenant).',
   blocks:'client-facing share links',opts:['R2 via Joe\'s Cloudflare token','SharePoint links via tenant consent','Internal only for now'],rec:2},
+ {id:'D25',kind:'later',t:'Ask Joe: Microsoft Graph permission to read contacts',
+  why:'The Graph app cannot read the admin mailbox contacts (403). For now the rolodex gets them from an Outlook export on the Mini, which has to be rerun by hand. With <b>Contacts.Read</b> (application permission, tenant consent from Joe) the contact book would sync automatically. One of the items to raise with Joe, with the Cloudflare token (D15) and the media move (D10).',
+  blocks:'automatic contact sync',opts:['Raised with Joe','Not needed'],rec:-1},
  {id:'D8',kind:'soon',t:'Role matrix (who opens which front end)',
   why:'A first draft is in the system map, tab 4. It needs your and Nik\'s yes or edits, including whether Open Threads filters by owner.',
   blocks:'Phase 2 schema (roles), Phase 4 Home',opts:['Draft is fine to start from','I\'ll mark it up'],rec:0},
@@ -66,6 +69,9 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['Supabase first load','11/29: schema live (25 tables, row-level security on all). Loaded 14,477 Asana tasks, 926 calendar events, 29,838 Drive index entries and 89 clients, client-tied rows only; everything else held on the Mini'],
+ ['Rolodex','11/29: 1,295 people and 551 organisations from the AI Contact Dump, the admin Outlook contacts and the 32 voice profiles; 307 possible duplicates waiting for review'],
+ ['D9 SSG-internal definition','Decided 11/29: 26 categories. SSG-internal matters stay on the Mini, never in the database; client invoices excluded; unlabelled rows held'],
  ['CaptureCompanion v0.4','Installed 11/29: radial menu, snip (selector in about 0.1 s), Loom-style recording with webcam bubble, SharePoint link + WhatsApp share, Ask about the screen answered by Claude in about 4 s; 206 tests pass'],
  ['D23 Unconsented activity data','Deleted 11/29: the activity file, all 13 time-package files built from it (shared Time folder), and a test screenshot of it; v0.4 writes no time packages while consent is off'],
  ['D7 Supabase','All three values saved on the Mini and tested 11/28: REST and admin API 200; DB login OK (PostgreSQL 17.12, empty public schema)'],
