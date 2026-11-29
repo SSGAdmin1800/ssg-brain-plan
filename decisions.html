@@ -31,7 +31,7 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sun 11/29 12:10 AM";
+const UPDATED="Sun 11/29 12:40 AM";
 // kind: block | soon | later | do
 const D=[
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
@@ -40,9 +40,9 @@ const D=[
  {id:'D18',kind:'later',t:'TimeCamp access for the screen companion',
   why:'Your decision: every 30 min Claude writes the time entries into TimeCamp. TimeCamp API tokens are per user, so each person in the pilot will need to add their own token (in TimeCamp: Profile → Settings → API token) when the app is installed. Nothing to do until Phase 6; noted so it is not a surprise.',
   blocks:'Phase 6 time tracking',opts:['Noted'],rec:0},
- {id:'D22',kind:'do',t:'Try CaptureCompanion v0.1 on the Mini (5 minutes)',
-  why:'It is running now: the blueberry bubble is at the left edge of the screen, and there is a tray icon. (1) Press <b>Ctrl+Shift+Alt+R</b>, pick an area, talk for 10 seconds, and press it again. The test clip was nearly silent because the default mic is the Plantronics Savi headset, so check the clip has your voice. (2) <b>Ctrl+Shift+Alt+S</b>: snip, then Share. (3) Open <b>Today</b>: the consent screen decides whether activity capture runs. It is off until you agree. (4) Tell me what feels wrong. The test snips, clip and outbox items from tonight are in its Captures page; delete them or keep them.',
-  blocks:'v0.2 priorities',opts:['Mic works, looks good','Mic silent','I have changes'],rec:-1},
+ {id:'D22',kind:'do',t:'Try CaptureCompanion v0.4 on the Mini (10 minutes, when convenient)',
+  why:'Click the orb and the radial menu opens. Please check the five things only a person can: (1) <b>Record</b> a short clip while talking, and confirm your voice is audible (the night test had no one speaking); (2) <b>Ask</b> → hold-to-talk, and watch your words appear; (3) <b>Snip → Window</b>, and check the window under the cursor is highlighted; (4) drag and resize the webcam bubble during a recording; (5) <b>Share → WhatsApp</b> opens WhatsApp with the link. The test clips and snips from tonight are in Knowledge / CaptureCompanion / Michael; delete them or keep them.',
+  blocks:'v0.5 priorities',opts:['All good','Problems (I will describe)'],rec:-1},
  {id:'D24',kind:'later',t:'Sharing recordings outside SSG (clients): where should files live?',
   why:'v0.4 shares a SharePoint link to the file in the synced folder. It works for anyone at SSG with access to Public Folder, at no cost, with no new setup. Clients can\'t open it. For outside sharing: (a) Cloudflare R2 bucket with expiring links (about $0.015/GB-month; needs the Cloudflare token from Joe with R2 permission); or (b) SharePoint "anyone with the link" links (needs Joe to grant this app write consent in the Microsoft tenant).',
   blocks:'client-facing share links',opts:['R2 via Joe\'s Cloudflare token','SharePoint links via tenant consent','Internal only for now'],rec:2},
@@ -66,6 +66,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['CaptureCompanion v0.4','Installed 11/29: radial menu, snip (selector in about 0.1 s), Loom-style recording with webcam bubble, SharePoint link + WhatsApp share, Ask about the screen answered by Claude in about 4 s; 206 tests pass'],
  ['D23 Unconsented activity data','Deleted 11/29: the activity file, all 13 time-package files built from it (shared Time folder), and a test screenshot of it; v0.4 writes no time packages while consent is off'],
  ['D7 Supabase','All three values saved on the Mini and tested 11/28: REST and admin API 200; DB login OK (PostgreSQL 17.12, empty public schema)'],
  ['CaptureCompanion v0.4 scope','Radial (Tangerine-style) menu; fast snip; Loom-style recording with webcam; SharePoint link + WhatsApp share; ask about the screen by voice or text, answered by Claude; TimeCamp parked (11/28)'],
