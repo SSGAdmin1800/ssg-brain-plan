@@ -31,7 +31,7 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sat 11/28 11:35 PM";
+const UPDATED="Sat 11/28 11:55 PM";
 // kind: block | soon | later | do
 const D=[
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
@@ -49,9 +49,6 @@ const D=[
  {id:'D24',kind:'later',t:'Sharing recordings outside SSG (clients): where should files live?',
   why:'v0.4 shares a SharePoint link to the file in the synced folder. It works for anyone at SSG with access to Public Folder, at no cost, with no new setup. Clients can\'t open it. For outside sharing: (a) Cloudflare R2 bucket with expiring links (about $0.015/GB-month; needs the Cloudflare token from Joe with R2 permission); or (b) SharePoint "anyone with the link" links (needs Joe to grant this app write consent in the Microsoft tenant).',
   blocks:'client-facing share links',opts:['R2 via Joe\'s Cloudflare token','SharePoint links via tenant consent','Internal only for now'],rec:2},
- {id:'D7',kind:'do',t:'Supabase: save three values on the Mini',
-  why:'In supabase.com (signed in as the admin account) open the project. (1) <b>Project URL</b>: Project Settings → Data API (or API Keys) → Project URL. (2) <b>Secret key</b>: Project Settings → <b>API Keys</b> → Secret keys → copy the secret key (on older screens it is the <i>service_role</i> key, not the anon or publishable one). (3) <b>Database connection</b>: the <b>Connect</b> button at the top → Connection string → <b>Session pooler</b> URI, with <code>[YOUR-PASSWORD]</code> replaced by the database password you chose at creation (forgot it? Project Settings → Database → Reset database password). Save each with <code>powershell -ExecutionPolicy Bypass -File C:\\ProgramData\\ssg-brain-pass\\add-secret.ps1 &lt;NAME&gt;</code>, using the names SUPABASE_URL, SUPABASE_SECRET_KEY and SUPABASE_DB_URL. The secret key and connection string bypass all row security, so they stay on the Mini only and never go into the app or chat.',
-  blocks:'Phase 2 (schema and loaders)',opts:['Done','Not yet'],rec:-1},
  {id:'D8',kind:'soon',t:'Role matrix (who opens which front end)',
   why:'A first draft is in the system map, tab 4. It needs your and Nik\'s yes or edits, including whether Open Threads filters by owner.',
   blocks:'Phase 2 schema (roles), Phase 4 Home',opts:['Draft is fine to start from','I\'ll mark it up'],rec:0},
@@ -72,6 +69,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['D7 Supabase','All three values saved on the Mini and tested 11/28: REST and admin API 200; DB login OK (PostgreSQL 17.12, empty public schema)'],
  ['CaptureCompanion v0.4 scope','Radial (Tangerine-style) menu; fast snip; Loom-style recording with webcam; SharePoint link + WhatsApp share; ask about the screen by voice or text, answered by Claude; TimeCamp parked (11/28)'],
  ['CaptureCompanion look','Glass orb, Midnight default; colour changeable in Settings (11/27)'],
  ['CaptureCompanion v0.1','Built and installed on the Mini 11/27, verified with screenshots and real files; activity capture waits for consent'],
