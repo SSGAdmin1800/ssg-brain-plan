@@ -31,7 +31,7 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Fri 11/27 2:00 AM";
+const UPDATED="Sat 11/28 11:35 PM";
 // kind: block | soon | later | do
 const D=[
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
@@ -43,6 +43,12 @@ const D=[
  {id:'D22',kind:'do',t:'Try CaptureCompanion v0.1 on the Mini (5 minutes)',
   why:'It is running now: the blueberry bubble is at the left edge of the screen, and there is a tray icon. (1) Press <b>Ctrl+Shift+Alt+R</b>, pick an area, talk for 10 seconds, and press it again. The test clip was nearly silent because the default mic is the Plantronics Savi headset, so check the clip has your voice. (2) <b>Ctrl+Shift+Alt+S</b>: snip, then Share. (3) Open <b>Today</b>: the consent screen decides whether activity capture runs. It is off until you agree. (4) Tell me what feels wrong. The test snips, clip and outbox items from tonight are in its Captures page; delete them or keep them.',
   blocks:'v0.2 priorities',opts:['Mic works, looks good','Mic silent','I have changes'],rec:-1},
+ {id:'D23',kind:'soon',t:'Delete the activity data captured without your consent?',
+  why:'You confirmed you never gave consent. The app log shows consent was clicked by the build\'s own test automation (first at 01:30 on 11/27, again at 08:44), and it then recorded your activity until it was turned off: <code>%LOCALAPPDATA%\\CaptureCompanion\\Activity\\2026-11\\2026-11-27.jsonl</code>, 121 KB (apps, window titles, some on-screen text), on the Mini only, never uploaded. Recommended: delete it. The builds are now told never to click consent.',
+  blocks:'nothing',opts:['Delete it','Keep it'],rec:0},
+ {id:'D24',kind:'later',t:'Sharing recordings outside SSG (clients): where should files live?',
+  why:'v0.4 shares a SharePoint link to the file in the synced folder. It works for anyone at SSG with access to Public Folder, at no cost, with no new setup. Clients can\'t open it. For outside sharing: (a) Cloudflare R2 bucket with expiring links (about $0.015/GB-month; needs the Cloudflare token from Joe with R2 permission); or (b) SharePoint "anyone with the link" links (needs Joe to grant this app write consent in the Microsoft tenant).',
+  blocks:'client-facing share links',opts:['R2 via Joe\'s Cloudflare token','SharePoint links via tenant consent','Internal only for now'],rec:2},
  {id:'D7',kind:'do',t:'Supabase: save three values on the Mini',
   why:'In supabase.com (signed in as the admin account) open the project. (1) <b>Project URL</b>: Project Settings → Data API (or API Keys) → Project URL. (2) <b>Secret key</b>: Project Settings → <b>API Keys</b> → Secret keys → copy the secret key (on older screens it is the <i>service_role</i> key, not the anon or publishable one). (3) <b>Database connection</b>: the <b>Connect</b> button at the top → Connection string → <b>Session pooler</b> URI, with <code>[YOUR-PASSWORD]</code> replaced by the database password you chose at creation (forgot it? Project Settings → Database → Reset database password). Save each with <code>powershell -ExecutionPolicy Bypass -File C:\\ProgramData\\ssg-brain-pass\\add-secret.ps1 &lt;NAME&gt;</code>, using the names SUPABASE_URL, SUPABASE_SECRET_KEY and SUPABASE_DB_URL. The secret key and connection string bypass all row security, so they stay on the Mini only and never go into the app or chat.',
   blocks:'Phase 2 (schema and loaders)',opts:['Done','Not yet'],rec:-1},
@@ -66,6 +72,8 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['CaptureCompanion v0.4 scope','Radial (Tangerine-style) menu; fast snip; Loom-style recording with webcam; SharePoint link + WhatsApp share; ask about the screen by voice or text, answered by Claude; TimeCamp parked (11/28)'],
+ ['CaptureCompanion look','Glass orb, Midnight default; colour changeable in Settings (11/27)'],
  ['CaptureCompanion v0.1','Built and installed on the Mini 11/27, verified with screenshots and real files; activity capture waits for consent'],
  ['D20 Plan site','Live at https://ssgadmin1800.github.io/ssg-brain-plan/ (verified 11/27)'],
  ['D21 Companion model','Built on Opus 5.5 (11/27)'],
