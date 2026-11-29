@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>SSG Brain: decisions</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--foreground:#1d1d1f;--muted-foreground:#6b6b70;--border:#d9d9de;--card:#f6f6f8;--accent:#2f6fde}@media (prefers-color-scheme:dark){:root{--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}html{background:#121214}}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;max-width:900px;margin:20px auto;padding:0 16px}</style>
+<html><head><meta charset="utf-8"><title>SSG Brain: decisions</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{--foreground:#1d1d1f;--muted-foreground:#6b6b70;--border:#d9d9de;--card:#f6f6f8;--accent:#2f6fde}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}:root:not([data-theme=light]) body{background:#121214}}:root[data-theme=dark]{--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}:root[data-theme=dark] body{background:#121214}:root[data-theme=light] body{background:#fff}body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;max-width:900px;margin:20px auto;padding:0 16px}.themebtn{float:right;border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}</style>
 <style>
 *{box-sizing:border-box}
 body{color:var(--foreground);font-size:14px;line-height:1.45}
@@ -24,7 +24,7 @@ body{color:var(--foreground);font-size:14px;line-height:1.45}
 details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;margin-top:10px}
 .done{opacity:.75}
 .sent{font-size:12px;color:var(--accent);margin-top:4px}
-.opts,.free{display:none!important}</style></head><body><div style="font-size:12px;opacity:.7;margin-bottom:6px"><a href="index.html">← System map &amp; roadmap</a></div>
+.opts,.free{display:none!important}</style></head><body><button class="themebtn" id="themebtn">◐ Auto</button><div style="font-size:12px;opacity:.7;margin-bottom:6px"><a href="index.html">← System map &amp; roadmap</a></div>
 <div class="top"><b>Waiting on Mike</b><span class="muted" id="sum"></span></div>
 <div class="muted" style="font-size:12px">Updated <span id="upd"></span>. Read-only public copy. Answers are given in Mike's own workspace. <b>Blocking</b> = I can't move that piece forward without it. <b>Your action</b> = something only you can do (sign-ins, accounts).</div>
 <div class="chips" id="chips"></div>
@@ -120,4 +120,4 @@ function render(){
 }
 render();
 </script>
-</body></html>
+<script>(function(){const k="ssg-plan-theme",r=document.documentElement;const set=t=>{if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");const b=document.getElementById("themebtn");if(b)b.textContent=(t==="dark"?"☾ Dark":t==="light"?"☀ Light":"◐ Auto");};let cur=null;try{cur=localStorage.getItem(k)}catch(e){}set(cur);document.getElementById("themebtn").onclick=()=>{cur=cur===null?"dark":cur==="dark"?"light":null;try{cur?localStorage.setItem(k,cur):localStorage.removeItem(k)}catch(e){}set(cur);};})();</script></body></html>

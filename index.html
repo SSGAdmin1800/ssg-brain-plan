@@ -2,7 +2,11 @@
 <html><head><meta charset="utf-8"><title>SSG Brain — system map & roadmap</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--foreground:#1d1d1f;--muted-foreground:#6b6b70;--border:#d9d9de;--card:#f6f6f8;--accent:#2f6fde}
-@media (prefers-color-scheme:dark){:root{--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}html{background:#121214}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}:root:not([data-theme=light]) body{background:#121214}}
+:root[data-theme=dark]{--foreground:#e8e8ea;--muted-foreground:#9a9aa0;--border:#38383c;--card:#1c1c1f;--accent:#5aa2ff}
+:root[data-theme=dark] body{background:#121214}
+:root[data-theme=light] body{background:#fff}
+.themebtn{float:right;border:1px solid var(--border);background:var(--card);color:var(--foreground);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1000px;margin:20px auto;padding:0 16px}
 *{box-sizing:border-box}
 body{color:var(--foreground);font-size:14px;line-height:1.45}
@@ -45,8 +49,9 @@ ol.steps{margin:6px 0 0 18px;padding:0}ol.steps li{margin:3px 0}
 .card{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:10px 12px}
 .yes{color:#3a9d5d;font-weight:600}.no{color:var(--muted-foreground)}.maybe{color:#c98a1b;font-weight:600}
 code{font-size:12px}
-</style></head><body><div style="font-size:12px;opacity:.7;margin-bottom:6px">Public copy: clients shown as [client]. Published 2026-11-29 00:03 ET · <a href="decisions.html">Decisions board</a></div>
+</style></head><body><div style="font-size:12px;opacity:.7;margin-bottom:6px">Public copy: clients shown as [client]. Published 2026-11-29 00:19 ET · <a href="decisions.html">Decisions board</a></div>
 
+<button class="themebtn" id="themebtn" title="Switch light / dark">◐ Theme</button>
 <div class="tabs">
  <button class="tab on" data-t="map">1 · System map</button>
  <button class="tab" data-t="flows">2 · Flows</button>
@@ -160,6 +165,7 @@ code{font-size:12px}
 </div>
 
 <script>
+(function(){const k="ssg-plan-theme",r=document.documentElement;const set=t=>{if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");const b=document.getElementById("themebtn");if(b)b.textContent=(t==="dark"?"☾ Dark":t==="light"?"☀ Light":"◐ Auto");};let cur=null;try{cur=localStorage.getItem(k)}catch(e){}set(cur);document.getElementById("themebtn").onclick=()=>{cur=cur===null?"dark":cur==="dark"?"light":null;try{cur?localStorage.setItem(k,cur):localStorage.removeItem(k)}catch(e){}set(cur);};})();
 // ------------------------------------------------------------ data
 const LANES=[
  {id:'src',label:'1 · Where things happen'},
@@ -175,17 +181,17 @@ const N=[
  {id:'s_mail',lane:'src',t:'Outlook mail + calendar',st:'exists',d:'Mike, admin@, Nik, Aviva and Joe mailboxes and calendars via the m365-exporter (Graph).',ph:'—',tech:'Graph, polled every 5 min'},
  {id:'s_asana',lane:'src',t:'Asana',st:'exists',d:'~17,300 tasks incl. subtasks. Polled every 3 min, full snapshot 04:30.',ph:'—',tech:'Asana API'},
  {id:'s_meet',lane:'src',t:'Online meetings (Grain → Vexa?)',st:'exists',d:'4,918 Grain meetings. Vexa (open source) is the candidate replacement after a ten-meeting test.',ph:'P6 test',tech:'Grain API; Vexa webhook'},
- {id:'s_room',lane:'src',t:'Office Capture (room)',st:'exists',d:'Conference-room video and audio in 10-min chunks, Mon–Fri 08–19. 70.8 GB of chunks plus meetings. The NOTALK quarantine runs weekly from 11/29.',ph:'P6',tech:'ffmpeg agent on DESKTOP-RUQ42L4'},
+ {id:'s_room',lane:'src',t:'Office Capture (room)',st:'exists',d:'Conference-room video and audio in 10-min chunks, weekdays 08–19. Chunks with no talk are deleted weekdays at 6:30 PM (one buffer chunk kept either side of talk); meetings are cut out and filed.',ph:'P6',tech:'ffmpeg agent on DESKTOP-RUQ42L4'},
  {id:'s_otter',lane:'src',t:'Otter / phone calls',st:'partial',d:'Otter recordings (Mike; others planned). Office-line calls are not captured yet.',ph:'P6',tech:'Otter export'},
- {id:'s_wa',lane:'src',t:'WhatsApp',st:'partial',d:'Mike\'s chats only (Nik declined). Each employee chooses their own chats in the desktop app.',ph:'P6',tech:'local snapshot'},
+ {id:'s_wa',lane:'src',t:'WhatsApp',st:'exists',d:'Mike\'s chats (Nik declined). Watch mode since 11/27: Nik, SSG ATC, SSG Scheduling, [client]/SSG Coordination, Jeff and Joe checked every 1–2 min, the rest every 30 min; voice notes transcribed locally; hot-48h.md holds the last 48 h. Later each employee chooses their own chats in CaptureCompanion.',ph:'P1 done; P6 per person',tech:'WhatsApp Web read-only capture'},
  {id:'s_files',lane:'src',t:'OneNote + Drive',st:'exists',d:'1,721 OneNote pages; Drive index of 112,500 items.',ph:'—',tech:'Graph'},
- {id:'s_screen',lane:'src',t:'Screen activity + clips',st:'planned',d:'Bluey-style: active-window sampling, screenshots to holding, hotkey clips. Feeds time tracking and instructions.',ph:'P6 (idea)',tech:'Windows capture app'},
+ {id:'s_screen',lane:'src',t:'Screen, snips + clips',st:'partial',d:'From CaptureCompanion: snips, Loom-style clips (screen + webcam + mic) and Ask screenshots, filed per person. Screen-activity sampling exists behind consent; using it for time tracking is parked.',ph:'P6 (idea)',tech:'Windows capture app'},
  // capture
  {id:'c_sup',lane:'cap',t:'Mini supervisor + collectors',st:'exists',d:'scheduler.mjs + jobs.json runs 23 jobs: collectors, Brain passes, the rollover (03:40) and the chunk quarantine (Sun 06:30). Each collector writes an event when something new arrives.',ph:'P1',tech:'Node supervisor, Windows'},
- {id:'c_app',lane:'cap',t:'CaptureCompanion (desktop)',st:'partial',d:'One Windows tray app per employee: their own WhatsApp, Otter, screen activity, clip hotkey and snip-and-ask, plus one consent screen. Private by default; the person releases what goes to the brain.',ph:'P6',tech:'WinUI 3'},
+ {id:'c_app',lane:'cap',t:'CaptureCompanion (desktop)',st:'partial',d:'Windows app per employee, a glass-orb bubble (v0.3 live on the Mini). Snip, Loom-style clips with webcam, share links, Ask about the screen. Later: own WhatsApp and Otter. Activity capture only with consent; time tracking parked. Files go to the shared folder, Knowledge / CaptureCompanion / (your name).',ph:'P6',tech:'WinUI 3'},
  {id:'c_label',lane:'cap',t:'Labeller (sensitivity)',st:'planned',d:'Labels every item General / Restricted / Private, and separately client data vs SSG-internal, before it is stored. Presidio for salaries, account numbers and names; the M365 block list for Nik\'s mail.',ph:'P2',tech:'Presidio + rules'},
  {id:'c_tx',lane:'cap',t:'Transcription + speakers',st:'partial',d:'Whisper / silero VAD in BrainCapture today; pyannote voice profiles for speaker names.',ph:'P6',tech:'faster-whisper, pyannote'},
- {id:'c_hc',lane:'cap',t:'Healthchecks',st:'planned',d:'Every job pings its own link when it finishes; a late ping raises an alert. Fills the biggest gap: nothing alerts on failure today.',ph:'P1',tech:'healthchecks.io (free 20)'},
+ {id:'c_hc',lane:'cap',t:'Health + alerts',st:'partial',d:'The SSG Alerts WhatsApp group is live: a watchdog on the server checks the Mini every 5 min and posts failures, recoveries and offline. Next: a ping per job (Healthchecks) and the morning report.',ph:'P1',tech:'healthchecks.io (free 20)'},
  // spine
  {id:'e_events',lane:'spine',t:'events (bi-temporal)',st:'partial',d:'One row per thing that happened: actor, channel, entities, occurred_at, recorded_at, label, source link. Today: _brain-events.jsonl plus the ledgers. This is the temporal knowledge base.',ph:'P2',tech:'Postgres table'},
  {id:'e_queue',lane:'spine',t:'Job queue',st:'planned',d:'A new event starts the right job: summary, fact sheet, thread extraction. Today the supervisor polls; later Supabase triggers.',ph:'P2',tech:'Supabase/pg queue'},
@@ -206,19 +212,19 @@ const N=[
  {id:'w_syn',lane:'wf',t:'Synthesis',st:'exists',d:'Hourly and 5 AM Brain passes. Since 11/26 they rewrite each page\'s Current state block in place; later they write facts and threads.',ph:'—',tech:'Claude on the Mini'},
  {id:'w_chk',lane:'wf',t:'Checker agent',st:'partial',d:'A second agent compares each draft with its sources (audits exist as tools today). Failures are fixed or flagged.',ph:'P2',tech:'Claude + eval set'},
  {id:'w_brief',lane:'wf',t:'Morning brief',st:'partial',d:'Per person: their threads, their day, what changed. The deep pass writes a report today, but it isn\'t delivered anywhere.',ph:'P4',tech:'job'},
- {id:'w_time',lane:'wf',t:'Time assembly → TimeCamp',st:'planned',d:'At midday (~1 PM) and end of day (~6 PM) Claude merges the local screen extracts (app, window, URL, on-screen text, PC-clock timestamps) and a screenshot every 5 min with WhatsApp, calls, email and calendar, then writes the time entries into TimeCamp, marked as auto-entered so the person can correct them. Each person consents at install and can switch it off or set a timer. About $3.25/month for 5 people.',ph:'P6 (confirmed shape 11/27)',tech:'local extractor + Haiku + TimeCamp API (a token per person)'},
+ {id:'w_time',lane:'wf',t:'Time assembly → TimeCamp',st:'idea',d:'PARKED (11/28). At midday (~1 PM) and end of day (~6 PM) Claude merges the local screen extracts (app, window, URL, on-screen text, PC-clock timestamps) and a screenshot every 5 min with WhatsApp, calls, email and calendar, then writes the time entries into TimeCamp, marked as auto-entered so the person can correct them. Each person consents at install and can switch it off or set a timer. About $3.25/month for 5 people.',ph:'P6 (confirmed shape 11/27)',tech:'local extractor + Haiku + TimeCamp API (a token per person)'},
  {id:'w_route',lane:'wf',t:'Clip / instruction router',st:'idea',d:'Works out who a clip or instruction is for, sends it, and opens a thread row.',ph:'P6 (idea)',tech:'job'},
  {id:'w_learn',lane:'wf',t:'Learning loop',st:'planned',d:'A daily agent log (worked on / learned / decided / open), a findings file per workflow, a weekly lint/janitor job and an eval set (Langfuse).',ph:'P1.5',tech:'files → DB'},
  // front ends
  {id:'f_home',lane:'fe',t:'Home (launcher)',st:'planned',d:'One page after Microsoft 365 sign-in, showing only the tiles your role allows.',ph:'P4',tech:'web app'},
- {id:'f_ask',lane:'fe',t:'Ask the Brain',st:'exists',d:'Plugin 0.4.0 (Cowork) + claude.ai Project today. Target: MCP, Teams/phone bot, snip-and-ask.',ph:'P3',tech:'plugin → API'},
+ {id:'f_ask',lane:'fe',t:'Ask the Brain',st:'exists',d:'Plugin 0.4.1 (Cowork): Current state first, archive for older, the WhatsApp hot file for just-now questions. CaptureCompanion Ask about the screen (v0.4). Target: MCP on the Brain API, phone/Teams bot.',ph:'P3',tech:'plugin → API'},
  {id:'f_threads',lane:'fe',t:'Open Threads',st:'partial',d:'Parked: it will be the front end on threads in the store. The prototype exists; a table v2 has been in the vault since 11/26.',ph:'P5',tech:'web'},
  {id:'f_recruit',lane:'fe',t:'Recruitment',st:'partial',d:'One candidate pipeline mirrored to Asana; a recruiter view scoped to its clients.',ph:'P5',tech:'web'},
  {id:'f_ctrl',lane:'fe',t:'Controls',st:'planned',d:'Roles, block list, Nik\'s review inbox, consent overview.',ph:'P4',tech:'web'},
  {id:'f_player',lane:'fe',t:'Capture player',st:'partial',d:'Transcript-linked video with share links (the Office Capture review UI exists).',ph:'P6',tech:'web'},
  {id:'f_pages',lane:'fe',t:'Pages (Stratpad)',st:'planned',d:'Candidate and client workspaces with AI actions.',ph:'P7',tech:'web'},
  {id:'f_health',lane:'fe',t:'Health',st:'planned',d:'Job status, data freshness, failures, cost.',ph:'P4',tech:'web'},
- {id:'f_desk',lane:'fe',t:'Desktop hotkeys',st:'idea',d:'Snip and ask; record a clip; "what am I working on" overlay. Part of the capture app.',ph:'P6 (idea)',tech:'WinUI 3'},
+ {id:'f_desk',lane:'fe',t:'CaptureCompanion menu',st:'partial',d:'Click the orb: a radial menu with Snip · Record · Ask · Share last · Captures · Settings, plus hotkeys. v0.4 in progress.',ph:'P6 (v0.4)',tech:'WinUI 3'},
 ];
 const E=[
  ['s_mail','c_sup'],['s_asana','c_sup'],['s_meet','c_sup'],['s_room','c_sup'],['s_otter','c_app'],['s_otter','c_sup'],['s_wa','c_app'],['s_files','c_sup'],['s_screen','c_app'],
@@ -306,12 +312,17 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 const PH=[
  {t:'Phase 1 · Stabilize the Mini (close it out)',w:'now – mid Dec',items:[
   ['done','Vault v2: Current state + 7 days + Archive; nightly rollover job; Home rebuilt; 71 .bak files cleared (11/26)'],
-  ['done','Ask the Brain plugin 0.4.0 built (v2 pages, source-wins rule F/E, dossier picker); <b>install pending, by drag-in</b>'],
-  ['done','Office Capture no-talk cleanup: 606 chunks (40.8 GB) deleted 11/26; keeps 1 buffer chunk either side of talk; recurring job runs Sundays 06:30 (daily switch awaiting approval)'],
+  ['done','Ask the Brain plugin 0.4.1 installed: v2 pages, source-wins rule F/E, dossier picker, reads the WhatsApp hot file first for "just now" questions (11/27)'],
+  ['done','Office Capture no-talk cleanup: 606 chunks (40.8 GB) deleted 11/26; keeps 1 buffer chunk either side of talk; runs weekdays 6:30 PM'],
+  ['done','Failure alerts: "SSG Alerts" WhatsApp group; a watchdog checks the Mini every 5 min (job failures and recoveries, Mini offline, supervisor stopped) (11/26)'],
+  ['done','WhatsApp watch mode: 6 fast chats every 1–2 min, others every 30 min, voice notes transcribed at once, hot-48h.md, events to the brain within minutes (live 11/27)'],
+  ['done','Michael\'s OneDrive unlinked from the shared library; one OneDrive client (11/26)'],
+  ['done','GitHub: ssg-brain (private, code) and ssg-brain-plan (public plan site, live) (11/27)'],
+  ['now','Keep the SSG Desktop Mini session active: when the screen switches to the Michael account, WhatsApp capture stalls (seen 11/27); plan jobs that do not need an active desktop'],
+  ['now','Healthchecks per job (beyond the watchdog) + the morning report into SSG Alerts'],
+  ['now','Dedicated service account on the Mini'],
+  ['now','Code to the ssg-brain repo; one Skills source + PROTOCOL.md for every agent'],
   ['later','Note: the conference-room PC\'s OneDrive has not uploaded since 11/23 09:10, so 11/23–11/25 chunks exist only on that PC (Mike to address later)'],
-  ['now','Healthchecks on every job + an alert channel for failures and the morning report'],
-  ['now','Dedicated service account on the Mini; one OneDrive client (Michael\'s account decision)'],
-  ['now','Code to GitHub (SSGAdmin1800/ssg-brain); one Skills source + PROTOCOL.md for every agent'],
  ]},
  {t:'Phase 1.5 · Agent learning loop (on today\'s files)',w:'Dec',items:[
   ['next','Daily agent log: each Claude job appends worked on / learned / decided / still open'],
@@ -343,13 +354,13 @@ const PH=[
   ['next','Recruitment: one pipeline, recruiter views scoped by client, Asana mirror'],
   ['next','Open Threads redesigned on the threads table (owner filtering decided here)'],
  ]},
- {t:'Phase 6 · Capture expansion',w:'Q2',items:[
+ {t:'Phase 6 · Capture expansion',w:'v0.4 now; rest Q2',items:[
+  ['done','CaptureCompanion v0.1–v0.3 on the Mini: glass-orb bubble (Midnight default, colour/eyes/size in Settings), hotkeys, snip, clip, consent-gated activity capture, tidy filing in Knowledge / CaptureCompanion / (name) (11/27)'],
+  ['now','CaptureCompanion v0.4: Tangerine-style radial menu; fast snip; Loom-style recording (screen + webcam bubble + mic check); SharePoint link + WhatsApp share; ask about the screen by voice or text, answered by Claude'],
+  ['dec','Outside sharing (clients): R2 expiring links or SharePoint anyone-links (D24)'],
   ['next','Office Capture → events + media storage; player with share links; Vexa vs Grain ten-meeting test'],
-  ['done','CaptureCompanion v0.1 (WinUI 3) installed on the Mini 11/27: bubble, hotkeys, clip + snip sharing, snip-and-ask, consent + local activity capture, Today view, midday/EOD day packages (TimeCamp stub)'],
-  ['next','CaptureCompanion v0.2: Windows-native recorder (no ffmpeg), window-following clips, outbox → Brain over HTTP, TimeCamp writer, Claude day summary, snip annotation'],
-  ['next','CaptureCompanion: own WhatsApp, Otter'],
-  ['next','Screen companion (confirmed shape): local extraction (app, window, URL, OCR, PC clock) + a screenshot every 5 min to Haiku; at midday and end of day Claude merges with the other timelines and writes the TimeCamp entries (marked auto, editable); consent at install, on/off and timer'],
-  ['later','<i>Idea:</i> hotkey clips + router; snip and ask'],
+  ['next','CaptureCompanion: each person\'s own WhatsApp and Otter; send clips straight into Open Threads'],
+  ['later','<b>Parked:</b> screen activity → time tracking (TimeCamp at midday and end of day). Kept on the roadmap; no time packages are written while consent is off'],
  ]},
  {t:'Phase 7 · Pages (Stratpad)',w:'later',items:[['later','Candidate page first, then client workspaces with AI actions']]},
 ];
