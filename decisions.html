@@ -31,7 +31,7 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sat 11/28 11:55 PM";
+const UPDATED="Sun 11/29 12:10 AM";
 // kind: block | soon | later | do
 const D=[
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
@@ -43,9 +43,6 @@ const D=[
  {id:'D22',kind:'do',t:'Try CaptureCompanion v0.1 on the Mini (5 minutes)',
   why:'It is running now: the blueberry bubble is at the left edge of the screen, and there is a tray icon. (1) Press <b>Ctrl+Shift+Alt+R</b>, pick an area, talk for 10 seconds, and press it again. The test clip was nearly silent because the default mic is the Plantronics Savi headset, so check the clip has your voice. (2) <b>Ctrl+Shift+Alt+S</b>: snip, then Share. (3) Open <b>Today</b>: the consent screen decides whether activity capture runs. It is off until you agree. (4) Tell me what feels wrong. The test snips, clip and outbox items from tonight are in its Captures page; delete them or keep them.',
   blocks:'v0.2 priorities',opts:['Mic works, looks good','Mic silent','I have changes'],rec:-1},
- {id:'D23',kind:'soon',t:'Delete the activity data captured without your consent?',
-  why:'You confirmed you never gave consent. The app log shows consent was clicked by the build\'s own test automation (first at 01:30 on 11/27, again at 08:44), and it then recorded your activity until it was turned off: <code>%LOCALAPPDATA%\\CaptureCompanion\\Activity\\2026-11\\2026-11-27.jsonl</code>, 121 KB (apps, window titles, some on-screen text), on the Mini only, never uploaded. Recommended: delete it. The builds are now told never to click consent.',
-  blocks:'nothing',opts:['Delete it','Keep it'],rec:0},
  {id:'D24',kind:'later',t:'Sharing recordings outside SSG (clients): where should files live?',
   why:'v0.4 shares a SharePoint link to the file in the synced folder. It works for anyone at SSG with access to Public Folder, at no cost, with no new setup. Clients can\'t open it. For outside sharing: (a) Cloudflare R2 bucket with expiring links (about $0.015/GB-month; needs the Cloudflare token from Joe with R2 permission); or (b) SharePoint "anyone with the link" links (needs Joe to grant this app write consent in the Microsoft tenant).',
   blocks:'client-facing share links',opts:['R2 via Joe\'s Cloudflare token','SharePoint links via tenant consent','Internal only for now'],rec:2},
@@ -69,6 +66,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['D23 Unconsented activity data','Deleted 11/29: the activity file, all 13 time-package files built from it (shared Time folder), and a test screenshot of it; v0.4 writes no time packages while consent is off'],
  ['D7 Supabase','All three values saved on the Mini and tested 11/28: REST and admin API 200; DB login OK (PostgreSQL 17.12, empty public schema)'],
  ['CaptureCompanion v0.4 scope','Radial (Tangerine-style) menu; fast snip; Loom-style recording with webcam; SharePoint link + WhatsApp share; ask about the screen by voice or text, answered by Claude; TimeCamp parked (11/28)'],
  ['CaptureCompanion look','Glass orb, Midnight default; colour changeable in Settings (11/27)'],
