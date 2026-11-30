@@ -31,15 +31,12 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sun 11/29 7:50 PM";
+const UPDATED="Sun 11/29 8:32 PM";
 // kind: block | soon | later | do
 const D=[
  {id:'D26',kind:'do',t:'Monday at the Mini: power-on after an outage and automatic sign-in',
   why:'<b>You:</b> (1) restart, press F10, then Advanced → Boot Options → After Power Loss → <b>Power On</b>, save. (2) Run Sysinternals <b>Autologon64.exe</b> as administrator: user SSG Desktop Mini, domain DESKTOP-JT7JCRV, type the password yourself, click Enable. <b>Then I:</b> add a lock-right-after-sign-in task, check that the supervisor and OneDrive start by themselves, and we run one restart test and one pulled-plug test together.',
   blocks:'jobs surviving a power cut (7 unexpected shutdowns in 90 days)',opts:['Done, run the restart test','Not yet'],rec:-1},
- {id:'D27',kind:'soon',t:'People seen only in held or personal items: do they get a contact card?',
-  why:'You said everyone becomes a contact card regardless of client. I will take name, company and contact details from every source, including rows whose content stays on the Mini. One exception I propose: people who appear <b>only</b> in personal items or in the non-business mail quarantine (a doctor, a family contact) get no card.',
-  blocks:'the people-linking pass over email and WhatsApp (not Asana or calendar)',opts:['Yes: everyone except personal-only contacts','Everyone, no exception','Only people from uploaded rows'],rec:0},
  {id:'D28',kind:'soon',t:'Who is in which role',
   why:'The rules are set: executives see everything stored; privileged and regular see the same for now; privileged reviewers also handle unlabelled rows. What is missing is the list of names per role. Nobody can sign in to a front end until each person has a role, because a signed-in user with no role sees nothing.',
   blocks:'the first front end anyone signs in to',opts:['I will send the list','Start with Nik, Joe and me as executive; everyone else regular'],rec:1},
@@ -78,6 +75,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['D27 Contact cards','Decided 11/29: everyone SSG has been in contact with gets a card, from every source including rows whose content stays on the Mini. Exception: people seen only in personal items or the non-business mail quarantine get no card'],
  ['D8 Roles','Decided 11/29: executives see everything stored; privileged = regular for now; unlabelled rows go to a privileged reviewer. Names per role moved to D28'],
  ['Supabase first load','11/29: schema live (25 tables, row-level security on all). Loaded 14,477 Asana tasks, 926 calendar events, 29,838 Drive index entries and 89 clients, client-tied rows only; everything else held on the Mini'],
  ['Rolodex','11/29: 1,295 people and 551 organisations from the AI Contact Dump, the admin Outlook contacts and the 32 voice profiles; 307 possible duplicates waiting for review'],
