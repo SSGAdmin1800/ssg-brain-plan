@@ -31,9 +31,24 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Sun 11/29 3:25 AM";
+const UPDATED="Sun 11/29 7:50 PM";
 // kind: block | soon | later | do
 const D=[
+ {id:'D26',kind:'do',t:'Monday at the Mini: power-on after an outage and automatic sign-in',
+  why:'<b>You:</b> (1) restart, press F10, then Advanced → Boot Options → After Power Loss → <b>Power On</b>, save. (2) Run Sysinternals <b>Autologon64.exe</b> as administrator: user SSG Desktop Mini, domain DESKTOP-JT7JCRV, type the password yourself, click Enable. <b>Then I:</b> add a lock-right-after-sign-in task, check that the supervisor and OneDrive start by themselves, and we run one restart test and one pulled-plug test together.',
+  blocks:'jobs surviving a power cut (7 unexpected shutdowns in 90 days)',opts:['Done, run the restart test','Not yet'],rec:-1},
+ {id:'D27',kind:'soon',t:'People seen only in held or personal items: do they get a contact card?',
+  why:'You said everyone becomes a contact card regardless of client. I will take name, company and contact details from every source, including rows whose content stays on the Mini. One exception I propose: people who appear <b>only</b> in personal items or in the non-business mail quarantine (a doctor, a family contact) get no card.',
+  blocks:'the people-linking pass over email and WhatsApp (not Asana or calendar)',opts:['Yes: everyone except personal-only contacts','Everyone, no exception','Only people from uploaded rows'],rec:0},
+ {id:'D28',kind:'soon',t:'Who is in which role',
+  why:'The rules are set: executives see everything stored; privileged and regular see the same for now; privileged reviewers also handle unlabelled rows. What is missing is the list of names per role. Nobody can sign in to a front end until each person has a role, because a signed-in user with no role sees nothing.',
+  blocks:'the first front end anyone signs in to',opts:['I will send the list','Start with Nik, Joe and me as executive; everyone else regular'],rec:1},
+ {id:'D29',kind:'soon',t:'Meetings, email and WhatsApp: use a Claude labelling pass on the Mini?',
+  why:'These sources carry the sensitive content, and the keyword check leaked on the first dry run of the simpler sources. I recommend Claude reads each item <b>on the Mini</b> and labels it against your 26 categories before anything is uploaded, with the client-only rule still on top. It costs Claude usage; I will bring a measured figure from a 200-item sample before running it on everything.',
+  blocks:'loading Grain, Otter, OneNote, email and WhatsApp',opts:['Run the 200-item sample and show me cost and accuracy','Keywords and client rule only'],rec:0},
+ {id:'D30',kind:'later',t:'307 possible duplicate contacts: who reviews them',
+  why:'148 pairs share a phone number and 159 share a name. Nothing was merged on those. Until the Controls panel exists I can give you a spreadsheet with a yes/no column, or leave them.',
+  blocks:'a cleaner rolodex; nothing else',opts:['Send me the spreadsheet','Wait for the Controls panel'],rec:1},
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
   why:'This server only holds the connectors that keep mike.smrtgrp.com and mike-panel.smrtgrp.com up. Those can\'t create new sites. Joe\'s guide assumes a Cloudflare <b>API token</b>, which this box doesn\'t have (checked). Ask Joe for a token on the smrtgrp.com account with: Zone → DNS → Edit (smrtgrp.com), Account → Cloudflare Tunnel → Edit, Account → Access: Apps and Policies → Edit. Put it in <code>~/.hermes/.env</code> as <code>CLOUDFLARE_API_TOKEN=…</code>. I then publish <b>plan.smrtgrp.com</b> behind an email-code login for you, Joe and Nik, updated from the repo.',
   blocks:'the shareable live link',opts:['Asked Joe for the token','Make my own Cloudflare account instead'],rec:0},
@@ -49,12 +64,6 @@ const D=[
  {id:'D25',kind:'later',t:'Ask Joe: Microsoft Graph permission to read contacts',
   why:'The Graph app cannot read the admin mailbox contacts (403). For now the rolodex gets them from an Outlook export on the Mini, which has to be rerun by hand. With <b>Contacts.Read</b> (application permission, tenant consent from Joe) the contact book would sync automatically. One of the items to raise with Joe, with the Cloudflare token (D15) and the media move (D10).',
   blocks:'automatic contact sync',opts:['Raised with Joe','Not needed'],rec:-1},
- {id:'D8',kind:'soon',t:'Role matrix (who opens which front end)',
-  why:'A first draft is in the system map, tab 4. It needs your and Nik\'s yes or edits, including whether Open Threads filters by owner.',
-  blocks:'Phase 2 schema (roles), Phase 4 Home',opts:['Draft is fine to start from','I\'ll mark it up'],rec:0},
- {id:'D9',kind:'soon',t:'What counts as SSG-internal salary / finance / HR, and what happens to unlabelled rows',
-  why:'Loaders need the rule to route items to the restricted store. Unlabelled rows: hold them back until labelled (safe), or treat them as General (faster).',
-  blocks:'Phase 2 loaders',opts:['Unlabelled = held back until labelled','Unlabelled = General'],rec:0},
  {id:'D10',kind:'later',t:'Media move: when and how (R2 vs B2), with Joe',
   why:'The chunks folder in SharePoint went from 70.8 GB to 30.0 GB today. Meetings and candidates add about 16.7 GB.',blocks:'Phase 2 media pilot',opts:['Cloudflare R2','Backblaze B2','Talk to Joe first'],rec:2},
  {id:'D11',kind:'later',t:'Conference-room PC OneDrive gap (11/23–11/25)',
@@ -69,6 +78,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['D8 Roles','Decided 11/29: executives see everything stored; privileged = regular for now; unlabelled rows go to a privileged reviewer. Names per role moved to D28'],
  ['Supabase first load','11/29: schema live (25 tables, row-level security on all). Loaded 14,477 Asana tasks, 926 calendar events, 29,838 Drive index entries and 89 clients, client-tied rows only; everything else held on the Mini'],
  ['Rolodex','11/29: 1,295 people and 551 organisations from the AI Contact Dump, the admin Outlook contacts and the 32 voice profiles; 307 possible duplicates waiting for review'],
  ['D9 SSG-internal definition','Decided 11/29: 26 categories. SSG-internal matters stay on the Mini, never in the database; client invoices excluded; unlabelled rows held'],
