@@ -31,15 +31,12 @@ details summary{cursor:pointer;color:var(--muted-foreground);font-size:13px;marg
 <div id="list"></div>
 <details><summary id="donesum"></summary><div id="done"></div></details>
 <script>
-const UPDATED="Mon 11/30 1:15 AM";
+const UPDATED="Wed 12/2 9:25 PM";
 // kind: block | soon | later | do
 const D=[
  {id:'D26',kind:'do',t:'Monday at the Mini: power-on after an outage and automatic sign-in',
   why:'<b>You:</b> (1) restart, press F10, then Advanced → Boot Options → After Power Loss → <b>Power On</b>, save. (2) Run Sysinternals <b>Autologon64.exe</b> as administrator: user SSG Desktop Mini, domain DESKTOP-JT7JCRV, type the password yourself, click Enable. <b>Then I:</b> add a lock-right-after-sign-in task, check that the supervisor and OneDrive start by themselves, and we run one restart test and one pulled-plug test together.',
   blocks:'jobs surviving a power cut (7 unexpected shutdowns in 90 days)',opts:['Done, run the restart test','Not yet'],rec:-1},
- {id:'D31',kind:'soon',t:'Calendar: upload every booking as title, time and attendees only?',
-  why:'From your marks: the booking is for everyone, the content is not. Proposed rule: an event with no client named goes up <b>without its description</b> (463 events, such as Touch base, Team Sync, Mincha, the tax appointment, and Nik n Joe Strategy Time). Still held: collections events (18) and events with a personal keyword (47). One thing to confirm: you marked holding the live Strategy Time event as correct, and holding the cancelled one as wrong. Under this rule both titles would show, with no details.',
-  blocks:'463 calendar events',opts:['Yes, upload titles only','Yes, but keep Nik and Joe strategy sessions held','No, keep them held'],rec:0},
  {id:'D15',kind:'soon',t:'Live plan site: get a Cloudflare API token from Joe (or make your own account)',
   why:'This server only holds the connectors that keep mike.smrtgrp.com and mike-panel.smrtgrp.com up. Those can\'t create new sites. Joe\'s guide assumes a Cloudflare <b>API token</b>, which this box doesn\'t have (checked). Ask Joe for a token on the smrtgrp.com account with: Zone → DNS → Edit (smrtgrp.com), Account → Cloudflare Tunnel → Edit, Account → Access: Apps and Policies → Edit. Put it in <code>~/.hermes/.env</code> as <code>CLOUDFLARE_API_TOKEN=…</code>. I then publish <b>plan.smrtgrp.com</b> behind an email-code login for you, Joe and Nik, updated from the repo.',
   blocks:'the shareable live link',opts:['Asked Joe for the token','Make my own Cloudflare account instead'],rec:0},
@@ -69,6 +66,7 @@ const D=[
   why:'Parked by you: it becomes a front end on the database.',blocks:'nothing now',opts:['Keep parked'],rec:0},
 ];
 const DONE=[
+ ['D31 Calendar rule','12/2: bookings with no client named are stored as title, time and attendees only. Meetings whose only people are Nik and Joe are never uploaded, on any calendar; 111 such rows were removed from the database'],
  ['D29 Sample validated','11/30: Mike marked 90 rows. Uploaded rows: 43 correct, 2 unmarked, 0 wrong. Held rows: 17 of 45 wrongly held. Rules changed: potential clients are open to all; a row tied to a client is not held for pay, finance, legal or fee keywords; billing is no longer an invoice keyword. Asana now 15,555 and Drive 31,098 in the database'],
  ['Controls access','11/30: a separate Controls permission exists, so Mike manages categories, the block list and the access log as privileged, without executive-only content'],
  ['D30 Duplicate contacts','Decided 11/29: the 307 possible duplicates wait for the Controls panel; nothing is merged meanwhile'],
