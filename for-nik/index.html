@@ -45,8 +45,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 8 things are live, 3 are being built, 3 are planned.</p>
-<div class="count"><span class="st live">8 Live</span><span class="st build">3 Being built</span><span class="st plan">3 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 6 things are live, 4 are being built, 2 are planned.</p>
+<div class="count"><span class="st live">6 Live</span><span class="st build">4 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -68,67 +68,37 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="cutting">
-<div class="top"><h3>2. Meetings cut, joined and checked</h3><span class="st live">Live</span></div>
-<p><b>What it is</b>The Office Capture app shows each day's meetings, cut out of the recording using the calendar.</p>
-<p><b>What it solves</b>Nobody has to search hours of recording to find one meeting.</p>
+<div class="top"><h3>2. Meetings cut, named, filed and summarised</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>The Office Capture app turns each day's recording into separate meetings, with a name on each line, filed in the company memory with a summary.</p>
+<p><b>What it solves</b>Nobody has to search hours of recording, guess who spoke, or write the summary.</p>
 <h4>How it works</h4>
 <ol>
 <li>The calendar gives each meeting's start and end, so the day's recording is cut into meetings.</li>
 <li>Parts of one meeting are joined into one before anything is uploaded, so a meeting is never filed in pieces.</li>
-<li>The app shows the day as a calendar, with a live view and a sound timeline, so a person can see what was recorded.</li>
-<li>A person can fix start and end times, names and spellings, because the computer sometimes gets them wrong.</li>
-<li>When the meeting is confirmed it is filed and uploaded, so it reaches the company memory.</li>
-</ol>
-<p class="basis"><b>Basis</b> New version installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). The live view shows a running transcript; whether it was tested with people in the room: unknown.</p>
-</article>
-
-<article class="card" id="names">
-<div class="top"><h3>3. Names on every line</h3><span class="st live">Live</span></div>
-<p><b>What it is</b>The system recognises each person by voice and puts their name on what they said.</p>
-<p><b>What it solves</b>A transcript that says "Speaker 1" tells you nothing.</p>
-<h4>How it works</h4>
-<ol>
-<li>Each person's voice is learned from past recordings, so it can be recognised later.</li>
-<li>Each stretch of speech is compared with the learned voices, so the name comes from the sound.</li>
-<li>The calendar's invitee list backs up the match, so a name is not given on voice alone.</li>
+<li>Each person's voice, learned from past recordings and backed up by the calendar's invitee list, puts a name on each line, so the transcript is not just "Speaker 1".</li>
 <li>An unfamiliar voice stays "Unknown", so a guest is never credited to a staff member.</li>
-<li>A person names the unknown voices in the app, and the app learns the new voice, so it is known next time.</li>
+<li>A person fixes start and end times, names and spellings in the app, and names unknown voices so the app knows them next time, because the computer sometimes gets these wrong.</li>
+<li>When the meeting is confirmed, the video goes to Grain, the meeting is filed in the company memory on OneDrive, and an artificial intelligence assistant writes the summary, so everyone searches one place.</li>
 </ol>
-<p class="basis"><b>Basis</b> 10/8 test: 96% of turns named correctly. Today's accuracy: unknown.</p>
+<p class="basis"><b>Basis</b> New version of the app installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). Voice naming, 10/8 test: 96% of turns named correctly; today's accuracy: unknown. The live view shows a running transcript; whether it was tested with people in the room: unknown.</p>
 </article>
 
 <article class="card" id="grain">
-<div class="top"><h3>4. Grain's words with our names, then filed and summarised</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>3. Grain's better words, with our names</h3><span class="st build">Being built</span></div>
 <p><b>What it is</b>Grain writes the transcript, and we add who said each line.</p>
 <p><b>What it solves</b>Grain's words are more accurate than ours, and only we know the speakers' names.</p>
 <h4>How it works</h4>
 <ol>
-<li><span class="tag live">Live</span>Office Capture records and cuts the meeting, so only real meetings go on.</li>
-<li><span class="tag live">Live</span>It uploads the video to Grain, so Grain can transcribe it.</li>
-<li><span class="tag build">Being built</span>We pull Grain's transcript back, so we keep its better words.</li>
-<li><span class="tag build">Being built</span>Our voice profiles name each line and a names list fixes spellings using who was in the meeting, because Grain does not know our people.</li>
-<li><span class="tag live">Live</span>The meeting is filed in the company memory on OneDrive, so everyone searches one place.</li>
-<li><span class="tag live">Live</span>An artificial intelligence assistant writes the summary, so no one has to.</li>
+<li>We pull Grain's transcript back after the upload in card 2, so we keep its better words.</li>
+<li>Our voice profiles name each line, because Grain does not know our people.</li>
+<li>A names list fixes spellings using who was in the meeting, so names are spelled right.</li>
+<li>The result replaces our own words in the filed meeting and the summary, so the better text is what people read.</li>
 </ol>
-<p class="basis"><b>Basis</b> Steps 3 and 4 are built and tested on a separate copy, not switched on as of the 7 AM check on 12/6. Replay on 5 past meetings: at least 99.5% of Grain's words got a speaker. On 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. The names list is still empty, so spelling fixes do nothing yet. Switch-on date: unknown (the 7 AM update proposed Monday after 7 PM, waiting for Michael). Steps 5 and 6 work today with our own words.</p>
-</article>
-
-<article class="card" id="widget">
-<div class="top"><h3>5. Live transcript for the showroom and conference room</h3><span class="st plan">Planned</span></div>
-<p><b>What it is</b>A screen showing what was just said, as text only, with no video.</p>
-<p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
-<h4>How it works</h4>
-<ol>
-<li>The room microphone feed is turned into text as people speak, about 15 to 20 seconds behind.</li>
-<li>The Office Capture live view already shows this text next to the picture.</li>
-<li>The new screen would show the text only, as requested.</li>
-<li>Where it is shown and how it is switched on: not decided.</li>
-</ol>
-<p class="basis"><b>Basis</b> Requested, not built. The 15 to 20 second delay is from an 11/19 note; it may have changed.</p>
+<p class="basis"><b>Basis</b> Steps 1 and 2 are built and tested on a separate copy, not switched on as of the 7 AM check on 12/6. Replay on 5 past meetings: at least 99.5% of Grain's words got a speaker. On 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. The names list is still empty, so spelling fixes do nothing yet. Switch-on date: unknown (the 7 AM update proposed Monday after 7 PM, waiting for Michael). Until then the filed meeting and summary use our own words.</p>
 </article>
 
 <article class="card" id="online">
-<div class="top"><h3>6. Online meetings with video</h3><span class="st plan">Planned</span></div>
+<div class="top"><h3>4. Online meetings with video</h3><span class="st plan">Planned</span></div>
 <p><b>What it is</b>Zoom and other online meetings recorded with video and filed like room meetings.</p>
 <p><b>What it solves</b>Online meetings get the same names, filing and summaries, and it is a step toward dropping Grain.</p>
 <h4>How it works</h4>
@@ -141,54 +111,41 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <p class="basis"><b>Basis</b> The 12/2 plan recommends this; nothing is installed. Waiting on Michael's Zoom app setup. Number of online meetings per month: unknown.</p>
 </article>
 
+<article class="card" id="storage">
+<div class="top"><h3>5. Where meeting videos are kept</h3><span class="st plan">Planned</span></div>
+<p><b>What it is</b>One low-cost place to keep all meeting video for good.</p>
+<p><b>What it solves</b>Keeping video in extra SharePoint space would cost far more.</p>
+<h4>How it works</h4>
+<ol>
+<li>Each filed video is uploaded to Cloudflare R2 storage, so it is kept outside SharePoint.</li>
+<li>After 90 days it moves to a cheaper tier that still plays at once, so cost stays down.</li>
+<li>Small files such as transcripts stay in SharePoint, so search keeps working.</li>
+<li>Michael decided on 12/2: this storage only, no second copy, pending a pricing review with Joe.</li>
+</ol>
+<p class="basis"><b>Basis</b> Estimates, not measurements: about $2,400 over 5 years in R2 against about $45,000 in extra SharePoint space, assuming 1.5 terabytes of new video a year. Real yearly volume and SharePoint's current free space: unknown. Nothing is bought or set up.</p>
+</article>
+
 <h2>2 · Nothing falls through the cracks</h2>
 
 <article class="card" id="threads">
-<div class="top"><h3>7. Open Threads in the company database</h3><span class="st live">Live</span></div>
-<p><b>What it is</b>Every open task and promise from the brain is stored in the company database with its owner and its source.</p>
-<p><b>What it solves</b>Tasks no longer sit scattered across chats and meetings.</p>
+<div class="top"><h3>6. One list of every open task, fed by Nik's instructions</h3><span class="st build">Being built</span></div>
+<p><b>What it is</b>Every open task and promise is stored in the company database with its owner and its source, and Nik's directions are meant to become tasks in it within minutes.</p>
+<p><b>What it solves</b>Tasks and directions said in a chat or meeting are not forgotten or left scattered.</p>
 <h4>How it works</h4>
 <ol>
-<li>Threads were loaded from the brain's Open Threads list, so there is one list.</li>
-<li>Each thread keeps where it came from, so anyone can check it.</li>
-<li>Owners are filled in from a names list and marked "(suggested)", so nobody is blamed for a guess.</li>
-<li>Sensitive items about SSG itself go to a separate restricted store, so they stay private.</li>
-<li>The nightly brief shows threads with the "(suggested)" label.</li>
-</ol>
-<p class="basis"><b>Basis</b> 7 AM check on 12/6 of the live data: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed. How many are still open now: unknown (12/3: 274 open of 421 loaded). 16 new and 35 changed threads in the brain are not copied yet. A screen to browse them: not built.</p>
-</article>
-
-<article class="card" id="fast">
-<div class="top"><h3>8. Nik's instructions become tasks within minutes</h3><span class="st build">Being built</span></div>
-<p><b>What it is</b>When Nik gives a direction, it becomes a tracked task with an owner.</p>
-<p><b>What it solves</b>Directions said in a chat or meeting are not forgotten.</p>
-<h4>How it works</h4>
-<ol>
-<li><span class="tag live">Live</span>Nik says it in WhatsApp, a meeting or an email.</li>
-<li><span class="tag live">Live</span>For the six fast WhatsApp chats, it is captured within 1 to 2 minutes, so it is not left for the hourly run.</li>
+<li><span class="tag live">Live</span>Threads were loaded from the brain's Open Threads list, so there is one list, and each keeps where it came from so anyone can check it.</li>
+<li><span class="tag live">Live</span>Owners are filled in from a names list and marked "(suggested)", so nobody is blamed for a guess.</li>
+<li><span class="tag live">Live</span>Sensitive items about SSG itself go to a separate restricted store, so they stay private.</li>
+<li><span class="tag live">Live</span>For the six fast WhatsApp chats, Nik's direction is captured within 1 to 2 minutes, so it is not left for the hourly run.</li>
 <li><span class="tag build">Being built</span>A queue hands it to a task writer, which finds the action, owner and next step.</li>
 <li><span class="tag build">Being built</span>A checker compares the task with the original message, so wrong tasks are caught.</li>
-<li><span class="tag build">Being built</span>A thread is created that cites the message, so it can be traced.</li>
-<li><span class="tag build">Being built</span>The owner sees it in Open Threads and the next brief, so it gets done.</li>
+<li><span class="tag build">Being built</span>A thread is created that cites the message, and the owner sees it in the next brief, so it gets done.</li>
 </ol>
-<p class="basis"><b>Basis</b> Database tables are in place and 175 messages wait in the queue; the task writer and checker are not built. Which people's instructions count: Nik only, by default.</p>
-</article>
-
-<article class="card" id="board">
-<div class="top"><h3>9. Threads board on the desktop</h3><span class="st build">Being built</span></div>
-<p><b>What it is</b>A board pinned on the desktop that lists open threads like a departures board.</p>
-<p><b>What it solves</b>Open tasks stay in view all day instead of hiding in a list.</p>
-<h4>How it works</h4>
-<ol>
-<li>The board stays pinned on the desktop, so it is always visible.</li>
-<li>Layout A shows rows of Thread, Owner, Due and Status; layout B shows lanes for Overdue, Today and This week.</li>
-<li>Hide clears the details, and they return after 15 minutes or when screen sharing ends, so private items are not left showing.</li>
-</ol>
-<p class="basis"><b>Basis</b> Two mockups exist; Michael has not picked A or B. Nothing is built. Whether it will read the threads database: unknown.</p>
+<p class="basis"><b>Basis</b> 7 AM check on 12/6 of the live data: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed. How many are still open now: unknown (12/3: 274 open of 421 loaded). 16 new and 35 changed threads in the brain are not copied yet. Database tables for instructions are in place and 175 messages wait in the queue; the task writer and checker are not built. Which people's instructions count: Nik only, by default. A screen to browse the list is card 10.</p>
 </article>
 
 <article class="card" id="briefs">
-<div class="top"><h3>10. Briefs for Michael</h3><span class="st live">Live</span></div>
+<div class="top"><h3>7. Briefs for Michael</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Michael gets a short WhatsApp brief at 11 PM for the next day, and an update at 7 AM.</p>
 <p><b>What it solves</b>He starts each day knowing what changed and what waits on him.</p>
 <h4>How it works</h4>
@@ -202,7 +159,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="alerts">
-<div class="top"><h3>11. Alerts when something breaks</h3><span class="st live">Live</span></div>
+<div class="top"><h3>8. Alerts when something breaks</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A watchdog posts to the SSG Alerts WhatsApp group when a job fails or the Mini computer goes offline.</p>
 <p><b>What it solves</b>Failures are noticed in minutes instead of days.</p>
 <h4>How it works</h4>
@@ -214,7 +171,51 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <p class="basis"><b>Basis</b> Worked at 9:14 AM today: it reported the OneNote refresh job failing. Whether that job is fixed: unknown.</p>
 </article>
 
-<h2>3 · Saves time and money</h2>
+<h2>3 · Tools on your screen</h2>
+
+<article class="card" id="widget">
+<div class="top"><h3>9. Nik's Live Transcript</h3><span class="st build">Being built</span></div>
+<p><b>What it is</b>A web page on Nik's laptop showing what was just said in the room, as text only, with no video.</p>
+<p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
+<h4>How it works</h4>
+<ol>
+<li>The room microphone feed is turned into text as people speak, so the words appear while the meeting runs.</li>
+<li>The page is served by the Mini's Office Capture server, so Nik opens it on his own laptop.</li>
+<li>It can pop out into a small window that stays on top of other windows, so he can keep it beside his work.</li>
+<li>The newest words stay at the bottom; scrolling up holds his place, and a "Jump to now" button returns to the latest line.</li>
+<li>"Last 2 minutes" shows only recent words, and + and - change the text size, so it is easy to read at a glance.</li>
+</ol>
+<p class="basis"><b>Basis</b> Direction set by Michael on 12/6 (10:05 AM note): Nik uses his own laptop. A design and builder handoff exist; no working version yet. Lines show no speaker names for now (the data has only time and text). Delay is unknown for this room: the older Office Capture live view showed about 15 to 20 seconds. Not yet tested on the Mini.</p>
+</article>
+
+<article class="card" id="board">
+<div class="top"><h3>10. Threads board on the desktop</h3><span class="st build">Being built</span></div>
+<p><b>What it is</b>A board pinned on the desktop that lists open threads like a train-station flip board, with letters that flip into place.</p>
+<p><b>What it solves</b>Open tasks stay in view all day instead of hiding in a list.</p>
+<h4>How it works</h4>
+<ol>
+<li>The board stays pinned on the desktop, so it is always visible.</li>
+<li>Each row shows the thread, owner, due date and a coloured status (overdue, today, this week), so it reads at a glance.</li>
+<li>It shows up to 10 threads, overdue first, and refreshes about every minute, so it stays current.</li>
+<li>Clicking a row opens that thread in Open Threads, so the board does not need to be a task editor.</li>
+<li>"Hide details" clears the board, and details return after 15 minutes or when screen sharing ends, so private items are not left showing.</li>
+</ol>
+<p class="basis"><b>Basis</b> 12/6 build spec: fixed-row layout "A" in the flip-board style is the chosen design. Shown only in a browser mockup with made-up data; no working version on Windows yet. Screen-share detection depends on a reliable signal that is not yet confirmed. Which threads are allowed on the board: still to be confirmed with the database rules.</p>
+</article>
+
+<article class="card" id="companion">
+<div class="top"><h3>11. CaptureCompanion</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>A small floating button on the desktop that takes snips, records short clips and answers questions about the screen.</p>
+<p><b>What it solves</b>People no longer paste screenshots into Claude by hand.</p>
+<h4>How it works</h4>
+<ol>
+<li>The button floats on the desktop, so it is one click away.</li>
+<li>A hotkey takes a snip or records a short clip with voice and an optional webcam bubble, so showing a problem takes seconds.</li>
+<li>You ask about the screen by voice or text, and Claude answers in about 4 seconds.</li>
+<li>Files are saved tidily in the company folder, and a link can be shared by SharePoint or WhatsApp.</li>
+</ol>
+<p class="basis"><b>Basis</b> Version 0.4 on Michael's computer since 11/29; his own check of voice and hold-to-talk was still pending. The 4 seconds is from the roadmap, not measured by me. Installed for other staff: unknown. Moving to a company-wide Brain API is next.</p>
+</article>
 
 <article class="card" id="ask">
 <div class="top"><h3>12. Ask the Brain</h3><span class="st live">Live</span></div>
@@ -229,44 +230,16 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <p class="basis"><b>Basis</b> Roadmap says version 0.4.1 was installed 11/27. Version in use now and who has it installed: unknown.</p>
 </article>
 
-<article class="card" id="companion">
-<div class="top"><h3>13. CaptureCompanion</h3><span class="st live">Live</span></div>
-<p><b>What it is</b>A small floating button on the desktop that takes snips, records short clips and answers questions about the screen.</p>
-<p><b>What it solves</b>People no longer paste screenshots into Claude by hand.</p>
-<h4>How it works</h4>
-<ol>
-<li>The button floats on the desktop, so it is one click away.</li>
-<li>A hotkey takes a snip or records a short clip with voice and an optional webcam bubble, so showing a problem takes seconds.</li>
-<li>You ask about the screen by voice or text, and Claude answers in about 4 seconds.</li>
-<li>Files are saved tidily in the company folder, and a link can be shared by SharePoint or WhatsApp.</li>
-</ol>
-<p class="basis"><b>Basis</b> Version 0.4 on Michael's computer since 11/29; his own check of voice and hold-to-talk was still pending. The 4 seconds is from the roadmap, not measured by me. Installed for other staff: unknown. Moving to a company-wide Brain API is next.</p>
-</article>
-
-<article class="card" id="storage">
-<div class="top"><h3>14. Where meeting videos are kept</h3><span class="st plan">Planned</span></div>
-<p><b>What it is</b>One low-cost place to keep all meeting video for good.</p>
-<p><b>What it solves</b>Keeping video in extra SharePoint space would cost far more.</p>
-<h4>How it works</h4>
-<ol>
-<li>Each filed video is uploaded to Cloudflare R2 storage, so it is kept outside SharePoint.</li>
-<li>After 90 days it moves to a cheaper tier that still plays at once, so cost stays down.</li>
-<li>Small files such as transcripts stay in SharePoint, so search keeps working.</li>
-<li>Michael decided on 12/2: this storage only, no second copy, pending a pricing review with Joe.</li>
-</ol>
-<p class="basis"><b>Basis</b> Estimates, not measurements: about $2,400 over 5 years in R2 against about $45,000 in extra SharePoint space, assuming 1.5 terabytes of new video a year. Real yearly volume and SharePoint's current free space: unknown. Nothing is bought or set up.</p>
-</article>
-
 <h2>Coming next</h2>
 <div class="next"><ul>
 <li>Switch on Grain's words with our names (needs a deploy after 7 PM; date not confirmed).</li>
 <li>Fill in the names list so spellings are fixed.</li>
-<li>Michael picks the threads board layout, A or B.</li>
+<li>Build Nik's Live Transcript page and the Threads board.</li>
 <li>Build the task writer and checker for Nik's instructions.</li>
 <li>Set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Sunday, December 6, 2026, 9:18 AM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Sunday, December 6, 2026, 5:20 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
