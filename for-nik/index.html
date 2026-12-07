@@ -45,8 +45,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 6 things are live, 4 are being built, 2 are planned.</p>
-<div class="count"><span class="st live">6 Live</span><span class="st build">4 Being built</span><span class="st plan">2 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 7 things are live, 3 are being built, 2 are planned.</p>
+<div class="count"><span class="st live">7 Live</span><span class="st build">3 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -174,18 +174,19 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <h2>3 · Tools on your screen</h2>
 
 <article class="card" id="widget">
-<div class="top"><h3>9. Nik's Live Transcript</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>9. Nik's Live Transcript</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A web page on Nik's laptop showing what was just said in the room, as text only, with no video.</p>
 <p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
 <h4>How it works</h4>
 <ol>
 <li>The room microphone feed is turned into text as people speak, so the words appear while the meeting runs.</li>
-<li>The page is served by the Mini's Office Capture server, so Nik opens it on his own laptop.</li>
-<li>It can pop out into a small window that stays on top of other windows, so he can keep it beside his work.</li>
+<li>The page is served from the office PC, so Nik opens it on his own laptop.</li>
+<li>Because it is served from the office PC, the page works only on the office network, not from home or elsewhere.</li>
+<li>The page opens an ordinary small window on Nik's laptop, so he can keep it beside his work. Keeping that window on top of other windows needs one browser setting on his laptop (Michael to approve) or a secure web address on the Mini, because browsers block it otherwise.</li>
 <li>The newest words stay at the bottom; scrolling up holds his place, and a "Jump to now" button returns to the latest line.</li>
 <li>"Last 2 minutes" shows only recent words, and + and - change the text size, so it is easy to read at a glance.</li>
 </ol>
-<p class="basis"><b>Basis</b> Direction set by Michael on 12/6 (10:05 AM note): Nik uses his own laptop. A design and builder handoff exist; no working version yet. Lines show no speaker names for now (the data has only time and text). Delay is unknown for this room: the older Office Capture live view showed about 15 to 20 seconds. Not yet tested on the Mini.</p>
+<p class="basis"><b>Basis</b> Switched on 6 Dec 2026, 5:34 PM, on the office PC; checked 6 Dec 10:30 PM: the page and its compact window both load on the office network. Tested with a simulated feed only; not yet used in a real meeting. Lines show no speaker names for now. Delay in this room not yet measured. Always-on-top pop-out needs a browser setting on Nik's laptop (Michael's OK) or a secure address.</p>
 </article>
 
 <article class="card" id="board">
@@ -234,12 +235,13 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <div class="next"><ul>
 <li>Switch on Grain's words with our names (needs a deploy after 7 PM; date not confirmed).</li>
 <li>Fill in the names list so spellings are fixed.</li>
-<li>Build Nik's Live Transcript page and the Threads board.</li>
+<li>Try the Live Transcript in a real meeting on Nik's laptop.</li>
+<li>Build the Threads board.</li>
 <li>Build the task writer and checker for Nik's instructions.</li>
 <li>Set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Sunday, December 6, 2026, 5:20 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Sunday, December 6, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
