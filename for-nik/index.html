@@ -45,8 +45,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 7 things are live, 3 are being built, 2 are planned.</p>
-<div class="count"><span class="st live">7 Live</span><span class="st build">3 Being built</span><span class="st plan">2 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 9 things are live, 1 is being built, 2 are planned.</p>
+<div class="count"><span class="st live">9 Live</span><span class="st build">1 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -84,17 +84,17 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="grain">
-<div class="top"><h3>3. Grain's better words, with our names</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>3. Grain's better words, with our names</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Grain writes the transcript, and we add who said each line.</p>
 <p><b>What it solves</b>Grain's words are more accurate than ours, and only we know the speakers' names.</p>
 <h4>How it works</h4>
 <ol>
 <li>We pull Grain's transcript back after the upload in card 2, so we keep its better words.</li>
 <li>Our voice profiles name each line, because Grain does not know our people.</li>
-<li>A names list fixes spellings using who was in the meeting, so names are spelled right.</li>
+<li>A names list fixes spellings using who was in the meeting, so names are spelled right. The list is kept in the shared company database, and the room recorder reads it from there.</li>
 <li>The result replaces our own words in the filed meeting and the summary, so the better text is what people read.</li>
 </ol>
-<p class="basis"><b>Basis</b> Steps 1 and 2 are built and tested on a separate copy, not switched on as of the 7 AM check on 12/6. Replay on 5 past meetings: at least 99.5% of Grain's words got a speaker. On 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. The names list is still empty, so spelling fixes do nothing yet. Switch-on date: unknown (the 7 AM update proposed Monday after 7 PM, waiting for Michael). Until then the filed meeting and summary use our own words.</p>
+<p class="basis"><b>Basis</b> Switched on Sunday 12/6 at about 10 AM. First real room meeting through it, Monday 12/7 at 5:02 PM: 71% of Grain's words matched to our timing, 98% of lines named, 0% Unknown. The names list now holds 148 names in the company database, read from there since 12/7; that meeting needed 0 spelling fixes. Earlier tests: on 5 past meetings, at least 99.5% of Grain's words got a speaker; on 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. Known limit: if Grain has not written its transcript within 6 hours, our own transcript is filed instead. Only one real meeting checked so far.</p>
 </article>
 
 <article class="card" id="online">
@@ -128,8 +128,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <h2>2 · Nothing falls through the cracks</h2>
 
 <article class="card" id="threads">
-<div class="top"><h3>6. One list of every open task, fed by Nik's instructions</h3><span class="st build">Being built</span></div>
-<p><b>What it is</b>Every open task and promise is stored in the company database with its owner and its source, and Nik's directions are meant to become tasks in it within minutes.</p>
+<div class="top"><h3>6. One list of every open task, fed by Nik's instructions</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>Every open task and promise is stored in the company database with its owner and its source, and Nik's directions become tasks in it.</p>
 <p><b>What it solves</b>Tasks and directions said in a chat or meeting are not forgotten or left scattered.</p>
 <h4>How it works</h4>
 <ol>
@@ -137,11 +137,14 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li><span class="tag live">Live</span>Owners are filled in from a names list and marked "(suggested)", so nobody is blamed for a guess.</li>
 <li><span class="tag live">Live</span>Sensitive items about SSG itself go to a separate restricted store, so they stay private.</li>
 <li><span class="tag live">Live</span>For the six fast WhatsApp chats, Nik's direction is captured within 1 to 2 minutes, so it is not left for the hourly run.</li>
-<li><span class="tag build">Being built</span>A queue hands it to a task writer, which finds the action, owner and next step.</li>
-<li><span class="tag build">Being built</span>A checker compares the task with the original message, so wrong tasks are caught.</li>
-<li><span class="tag build">Being built</span>A thread is created that cites the message, and the owner sees it in the next brief, so it gets done.</li>
+<li><span class="tag live">Live</span>A queue hands it to a task writer, which finds the action, owner and next step. This runs every minute, 7 AM to 7 PM Eastern, since 12/7. Weekend messages are caught up on Monday.</li>
+<li><span class="tag live">Live</span>A checker compares the task with the original message, so wrong tasks are caught.</li>
+<li><span class="tag live">Live</span>Proposed tasks go to a private review page on the office network. Michael approves, rejects or edits each one, with the quote and its source shown, so nothing wrong lands on the list.</li>
+<li><span class="tag live">Live</span>An approved task becomes a thread that cites the message, so anyone can check where it came from.</li>
+<li><span class="tag live">Live</span>For now, every captured task is owned by Michael until owners are confirmed, so each one has a person responsible.</li>
+<li><span class="tag live">Live</span>Since 12/7 the company database is the master copy of the list. The brain's Open Threads page is generated from it, so there is one list, not two.</li>
 </ol>
-<p class="basis"><b>Basis</b> 7 AM check on 12/6 of the live data: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed. How many are still open now: unknown (12/3: 274 open of 421 loaded). 16 new and 35 changed threads in the brain are not copied yet. Database tables for instructions are in place and 175 messages wait in the queue; the task writer and checker are not built. Which people's instructions count: Nik only, by default. A screen to browse the list is card 10.</p>
+<p class="basis"><b>Basis</b> Live since 12/7. In a replay of the same backlog, the share of items sent for review fell from 61% to 4% after a fix. 140 items were waiting for review at 3 PM on 12/7. Known gap: WhatsApp voice notes, Nik's included, are not read yet. Current count of open threads: unknown (7 AM check on 12/6: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed). Which people's instructions count: Nik only, by default. A screen to browse the list is card 10.</p>
 </article>
 
 <article class="card" id="briefs">
@@ -233,15 +236,13 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 
 <h2>Coming next</h2>
 <div class="next"><ul>
-<li>Switch on Grain's words with our names (needs a deploy after 7 PM; date not confirmed).</li>
-<li>Fill in the names list so spellings are fixed.</li>
 <li>Try the Live Transcript in a real meeting on Nik's laptop.</li>
 <li>Build the Threads board.</li>
-<li>Build the task writer and checker for Nik's instructions.</li>
+<li>Read WhatsApp voice notes, Nik's included, for tasks.</li>
 <li>Set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Sunday, December 6, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Monday, December 7, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
