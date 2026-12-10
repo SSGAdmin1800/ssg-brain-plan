@@ -45,8 +45,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 9 things are live, 1 is being built, 2 are planned.</p>
-<div class="count"><span class="st live">9 Live</span><span class="st build">1 Being built</span><span class="st plan">2 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 10 things are live, 2 are being built, 2 are planned.</p>
+<div class="count"><span class="st live">10 Live</span><span class="st build">2 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -80,7 +80,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>A person fixes start and end times, names and spellings in the app, and names unknown voices so the app knows them next time, because the computer sometimes gets these wrong.</li>
 <li>When the meeting is confirmed, the video goes to Grain, the meeting is filed in the company memory on OneDrive, and an artificial intelligence assistant writes the summary, so everyone searches one place.</li>
 </ol>
-<p class="basis"><b>Basis</b> New version of the app installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). Voice naming, 10/8 test: 96% of turns named correctly; today's accuracy: unknown. The live view shows a running transcript; whether it was tested with people in the room: unknown.</p>
+<p class="basis"><b>Basis</b> New version of the app installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). Voice naming, 10/8 test: 96% of turns named correctly; today's accuracy: unknown. The live view shows a running transcript; whether it was tested with people in the room: unknown. New version installed 12/9 evening: one Office Capture icon instead of several, a Recording light on the desktop (shows not recording, mic or camera), and a tray menu with Record now (2 hours). Meetings now go to Grain before filing, so filing uses Grain's words. First real meeting on the new order: 12/10 (not yet seen).</p>
 </article>
 
 <article class="card" id="grain">
@@ -93,9 +93,9 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Our voice profiles name each line, because Grain does not know our people.</li>
 <li>A names list fixes spellings using who was in the meeting, so names are spelled right. The list is kept in the shared company database, and the room recorder reads it from there.</li>
 <li>The result replaces our own words in the filed meeting and the summary, so the better text is what people read.</li>
-<li><span class="tag build">Being built</span>A faster order is ready but not switched on: the video goes to Grain as soon as the meeting is cut, and if Grain's transcript is not back within 45 minutes our own is filed instead, so meetings are filed sooner. It waits for Michael's go.</li>
+<li>Faster order, installed 12/9 evening: the video goes to Grain as soon as the meeting is cut, and if Grain's transcript is not back within 45 minutes our own is filed instead, so meetings are filed sooner.</li>
 </ol>
-<p class="basis"><b>Basis</b> Switched on Sunday 12/6 at about 10 AM. First real room meeting through it, Monday 12/7 at 5:02 PM: 71% of Grain's words matched to our timing, 98% of lines named, 0% Unknown. The names list now holds 148 names in the company database, read from there since 12/7; that meeting needed 0 spelling fixes. Earlier tests: on 5 past meetings, at least 99.5% of Grain's words got a speaker; on 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. Known limit: if Grain has not written its transcript within 6 hours, our own transcript is filed instead. Only one real meeting checked so far. Faster order built and tested on 12/8; not installed yet (checked 12/8 10:30 PM).</p>
+<p class="basis"><b>Basis</b> Switched on Sunday 12/6 at about 10 AM. First real room meeting through it, Monday 12/7 at 5:02 PM: 71% of Grain's words matched to our timing, 98% of lines named, 0% Unknown. The names list now holds 148 names in the company database, read from there since 12/7; that meeting needed 0 spelling fixes. Earlier tests: on 5 past meetings, at least 99.5% of Grain's words got a speaker; on 3 test clips Grain's word errors were 0.3 to 7%, ours 7 to 14%. Known limit: if Grain has not written its transcript in time (6 hours before 12/9, 45 minutes now), our own transcript is filed instead. Only one real meeting checked so far. Faster order installed 12/9 at 7:04 PM, all install checks passed; first real meeting through it expected 12/10 (not yet seen).</p>
 </article>
 
 <article class="card" id="online">
@@ -145,11 +145,40 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li><span class="tag live">Live</span>For now, every captured task is owned by Michael until owners are confirmed, so each one has a person responsible.</li>
 <li><span class="tag live">Live</span>Since 12/7 the company database is the master copy of the list. The brain's Open Threads page is generated from it, so there is one list, not two.</li>
 </ol>
-<p class="basis"><b>Basis</b> Live since 12/7. In a replay of the same backlog, the share of items sent for review fell from 61% to 4% after a fix. 140 items were waiting for review at 3 PM on 12/7. Known gap: WhatsApp voice notes, Nik's included, are not read yet. Current count of open threads: unknown (7 AM check on 12/6: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed). Which people's instructions count: Nik only, by default. A screen to browse the list is card 10.</p>
+<p class="basis"><b>Basis</b> Live since 12/7. In a replay of the same backlog, the share of items sent for review fell from 61% to 4% after a fix. 140 items were waiting for review at 3 PM on 12/7. Known gap: WhatsApp voice notes, Nik's included, are not read yet. Current count of open threads: unknown (7 AM check on 12/6: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed). Which people's instructions count: Nik only, by default. A screen to browse the list is card 7.</p>
+</article>
+
+<article class="card" id="openthreads">
+<div class="top"><h3>7. Open Threads app (office network)</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>A screen to browse and act on the open-task list, grouped by client, topic, hiring loop and person.</p>
+<p><b>What it solves</b>The list was only readable as a long page. Now each client or hiring search shows what was last done, and what is Now, Next and Later.</p>
+<h4>How it works</h4>
+<ol>
+<li>Each person opens a private link on the office network, because the list holds sensitive items.</li>
+<li>The list is grouped automatically from thread titles (client, topic, hiring loop, candidate), so nobody files anything by hand.</li>
+<li>"My work" shows up to 5 of the most time-sensitive items (overdue, due today, waiting 7 or more days, due this week), so the urgent things are on top.</li>
+<li>The Now item has buttons: Done, Confirm close / Keep open, Snooze, Waiting on (Nik, Joe or client), Note, and Change owner / Confirm owner. Owners can only be Michael, Elisheva or Aviva, so every task has a real person.</li>
+<li>Every action is recorded with who did it and when, and has Undo, so mistakes can be reversed and traced.</li>
+<li>Restricted threads are shown only to executives (Michael, Nik), because they are private.</li>
+</ol>
+<p class="basis"><b>Basis</b> Installed on the office computer 12/9 at about 11:00 AM; owner buttons added 5:39 PM. Checked running 12/9 at 10:30 PM. Tested: 630 threads, 763 groupings, 0 restricted items shown to non-executive views. Actions were tested on a test copy only and have not yet been used on real threads. Works on the office network only.</p>
+</article>
+
+<article class="card" id="openthreads-web">
+<div class="top"><h3>8. Open Threads from anywhere (web)</h3><span class="st build">Being built</span></div>
+<p><b>What it is</b>The same app at a web address that works outside the office, with Microsoft 365 sign-in limited to SSG staff.</p>
+<p><b>What it solves</b>The office-network app only works in the office. This one would work from home or on the road.</p>
+<h4>How it works</h4>
+<ol>
+<li>You sign in with the company Microsoft account, because only active staff may see it.</li>
+<li>Executives see restricted threads, Michael, Elisheva and Aviva can act, and Nik can view, so each person gets only what suits their role.</li>
+<li>It runs on Michael's server, so the office computer does not need to be on.</li>
+</ol>
+<p class="basis"><b>Basis</b> The server part has been running since the evening of 12/9, and sign-in was tested against a stand-in for Microsoft. Not reachable yet. Waiting on: Joe to register the sign-in with Microsoft and set up the public web address; Michael to add the database key to the server. The office-network app stays on until a real sign-in works.</p>
 </article>
 
 <article class="card" id="briefs">
-<div class="top"><h3>7. Briefs for Michael</h3><span class="st live">Live</span></div>
+<div class="top"><h3>9. Briefs for Michael</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Michael gets a short WhatsApp brief at 11 PM for the next day, and an update at 7 AM.</p>
 <p><b>What it solves</b>He starts each day knowing what changed and what waits on him.</p>
 <h4>How it works</h4>
@@ -163,7 +192,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="alerts">
-<div class="top"><h3>8. Alerts when something breaks</h3><span class="st live">Live</span></div>
+<div class="top"><h3>10. Alerts when something breaks</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A watchdog posts to the SSG Alerts WhatsApp group when a job fails or the Mini computer goes offline.</p>
 <p><b>What it solves</b>Failures are noticed in minutes instead of days.</p>
 <h4>How it works</h4>
@@ -178,7 +207,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <h2>3 · Tools on your screen</h2>
 
 <article class="card" id="widget">
-<div class="top"><h3>9. Nik's Live Transcript</h3><span class="st live">Live</span></div>
+<div class="top"><h3>11. Nik's Live Transcript</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A web page on Nik's laptop showing what was just said in the room, as text only, with no video.</p>
 <p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
 <h4>How it works</h4>
@@ -194,7 +223,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="board">
-<div class="top"><h3>10. Threads board on the desktop</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>12. Threads board on the desktop</h3><span class="st build">Being built</span></div>
 <p><b>What it is</b>A board pinned on the desktop that lists open threads like a train-station flip board, with letters that flip into place.</p>
 <p><b>What it solves</b>Open tasks stay in view all day instead of hiding in a list.</p>
 <h4>How it works</h4>
@@ -209,7 +238,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="companion">
-<div class="top"><h3>11. CaptureCompanion</h3><span class="st live">Live</span></div>
+<div class="top"><h3>13. CaptureCompanion</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A small floating button on the desktop that takes snips, records short clips and answers questions about the screen.</p>
 <p><b>What it solves</b>People no longer paste screenshots into Claude by hand.</p>
 <h4>How it works</h4>
@@ -223,7 +252,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="ask">
-<div class="top"><h3>12. Ask the Brain</h3><span class="st live">Live</span></div>
+<div class="top"><h3>14. Ask the Brain</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Staff ask the company memory a question inside Claude and get an answer with sources.</p>
 <p><b>What it solves</b>Nobody has to search files to find what was said or decided.</p>
 <h4>How it works</h4>
@@ -237,13 +266,14 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 
 <h2>Coming next</h2>
 <div class="next"><ul>
+<li>Open Threads at a web address with company sign-in.</li>
 <li>Try the Live Transcript in a real meeting on Nik's laptop.</li>
 <li>Build the Threads board.</li>
 <li>Read WhatsApp voice notes, Nik's included, for tasks.</li>
 <li>Set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Tuesday, December 8, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Wednesday, December 9, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
