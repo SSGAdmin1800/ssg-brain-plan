@@ -45,8 +45,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 10 things are live, 2 are being built, 2 are planned.</p>
-<div class="count"><span class="st live">10 Live</span><span class="st build">2 Being built</span><span class="st plan">2 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 11 things are live, 2 are being built, 2 are planned.</p>
+<div class="count"><span class="st live">11 Live</span><span class="st build">2 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -158,12 +158,20 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Each person opens a private link on the office network, because the list holds sensitive items.</li>
 <li>The list is grouped automatically from thread titles (client, topic, hiring loop, candidate), so nobody files anything by hand.</li>
 <li>"My work" shows up to 5 of the most time-sensitive items (overdue, due today, waiting 7 or more days, due this week), so the urgent things are on top.</li>
-<li>The Now item has buttons: Done, Confirm close / Keep open, Snooze, Waiting on (Nik, Joe or client), Note, and Change owner / Confirm owner. Owners can only be Michael, Elisheva or Aviva, so every task has a real person.</li>
+<li>The Now item has buttons: Done, Stale, Snooze, Waiting on (Nik, Joe or client), Note, and Change owner / Confirm owner. Owners can only be Michael, Elisheva or Aviva, so every task has a real person.</li>
 <li>Every action is recorded with who did it and when, and has Undo, so mistakes can be reversed and traced.</li>
 <li>Restricted threads are shown only to executives (Michael, Nik), because they are private.</li>
-<li>On a phone, the app shows one column of large rows you can tap. The Now item has a Done button and a "More actions" button. That button opens a panel from the bottom of the screen with Done, Confirm close, Keep open, Snooze, Waiting on, Note, Confirm owner and Change owner. Undo sits just above the bottom edge, and a Focus / Inbox switch is at the top. It can be added to the phone's home screen with an SSG icon. This is so Michael can use it on his phone.</li>
+<li>On a phone, the app shows one column of large rows you can tap. The Now item has Done, Stale and "More actions" buttons. That button opens a panel from the bottom of the screen with Done, Stale, Snooze, Waiting on, Note, Confirm owner and Change owner. Undo sits just above the bottom edge, and a Focus / Inbox switch is at the top. It can be added to the phone's home screen with an SSG icon. This is so Michael can use it on his phone.</li>
+<li><span class="tag live">Live</span>New Board view, next to Focus and Inbox: one row per hiring loop or client or topic, so the whole picture fits on one screen.</li>
+<li><span class="tag live">Live</span>Each row shows its most urgent open thread, the owner, who we are waiting on and the due date, ranked by urgency, so the most pressing rows come first.</li>
+<li><span class="tag live">Live</span>Filter buttons for Michael, Elisheva, Aviva and "Waiting on Nik or Joe", so each person can see their own rows.</li>
+<li><span class="tag live">Live</span>The Board refreshes every minute and flips only the rows that changed, so it stays current without jumping around.</li>
+<li><span class="tag live">Live</span>On a phone the Board is one column. Tapping a row opens that thread in Focus, so you can act on it.</li>
+<li><span class="tag live">Live</span>One-tap close replaces Done, then Confirm close. "Done" means we did it. "Stale" means it is no longer relevant or was overtaken. Either closes the thread at once, so there is no second step.</li>
+<li><span class="tag live">Live</span>Undo stays for about 7 seconds after a close, so a slip is easy to reverse.</li>
+<li><span class="tag live">Live</span>Only the thread's owner or an executive can close. Everyone else gets "Suggest close", so the owner decides. Nik stays view-only.</li>
 </ol>
-<p class="basis"><b>Basis</b> Installed on the office computer 12/9 at about 11:00 AM; owner buttons added 5:39 PM. Checked running 12/9 at 10:30 PM. Tested: 630 threads, 763 groupings, 0 restricted items shown to non-executive views. Actions were tested on a test copy only and have not yet been used on real threads. Phone layout installed on the office computer 12/10 at about 8:27 PM. Desktop and tablet look exactly as before (40 of 40 screen comparisons identical). Phone layout tested in a simulated phone browser (38 checks passed); not yet tried on a real iPhone or Android phone. Works on the office network only.</p>
+<p class="basis"><b>Basis</b> Installed on the office computer 12/9 at about 11:00 AM; owner buttons added 5:39 PM. Checked running 12/9 at 10:30 PM. Tested: 630 threads, 763 groupings, 0 restricted items shown to non-executive views. Actions were tested on a test copy only and have not yet been used on real threads. Phone layout installed on the office computer 12/10 at about 8:27 PM. Desktop and tablet look exactly as before (40 of 40 screen comparisons identical). Phone layout tested in a simulated phone browser (38 checks passed); not yet tried on a real iPhone or Android phone. Works on the office network only. Board and one-tap close installed on the office computer 12/13 at about 4:20 PM (owner column fix at about 4:30 PM). Database change applied 12/13 at about 4:16 PM. Automated tests passed (app 93 checks, web 82, click-through 36), plus a live read-only check. Not yet used on real threads by staff. Elisheva and Aviva own no threads in the live data yet, so their filters are empty. Focus and Inbox still show some owner names from outside staff; only the Board hides them.</p>
 </article>
 
 <article class="card" id="openthreads-web">
@@ -179,8 +187,25 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <p class="basis"><b>Basis</b> The server part has been running since the evening of 12/9, and sign-in was tested against a stand-in for Microsoft. The web address is up: threads.smrtgrp.com sends you to a page titled "Open Threads - sign in", which shows the Microsoft sign-in (checked 12/11 10:35 PM). Two things remain before staff can use it: (a) Michael adds the database keys to the server (until then, a signed-in person sees "Couldn't load threads"); (b) a real Microsoft sign-in test. Nobody has used it from start to finish, so it is not Live. The office-network app stays on until a real sign-in works. The phone layout was also installed on the server version on 12/10.</p>
 </article>
 
+<article class="card" id="stale">
+<div class="top"><h3>9. Old threads close themselves when overtaken</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>Tasks that a later step has clearly made unnecessary are marked Stale automatically.</p>
+<p><b>What it solves</b>The open list fills with tasks already handled another way. Example: "Will we reimburse the trip?" stays open after the reimbursement was paid.</p>
+<h4>How it works</h4>
+<ol>
+<li>After each new batch of captured messages and meetings, it checks the open threads that have later activity, because only later evidence can show a task was overtaken.</li>
+<li>The artificial intelligence assistant decides whether the thread is clearly overtaken. Only very confident answers close it, because wrongly closing a live task is worse than missing a stale one.</li>
+<li>A closed thread is marked Stale and never deleted. The reason and the evidence are saved, so anyone can check.</li>
+<li>Less certain ones get a "probably stale" tag in the app, so a person decides. These are not review items.</li>
+<li>Every automatic close can be undone from the review page, in the "Went stale" list. An undone one is never closed again on the same evidence, so it does not keep coming back.</li>
+<li>Restricted threads are never touched, because they are private.</li>
+<li>The 11 PM brief has a line listing what went stale, so Michael sees what changed.</li>
+</ol>
+<p class="basis"><b>Basis</b> Turned on 12/13 at about 4:40 PM. First run over the whole list: 546 open threads checked, 13 closed as stale, 22 tagged "probably stale". All 13 closed ones were checked by hand against the sources: 13 of 13 correct. In a sample of 30 (the 13 plus 17 of the tags), 26 were really overtaken. It is built to miss rather than wrongly close, so many stale threads are probably still open (not measured). Running automatically since; last checked 12/13 at about 5:03 PM with no errors.</p>
+</article>
+
 <article class="card" id="briefs">
-<div class="top"><h3>9. Briefs for Michael</h3><span class="st live">Live</span></div>
+<div class="top"><h3>10. Briefs for Michael</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Michael gets a short WhatsApp brief at 11 PM for the next day, and an update at 7 AM.</p>
 <p><b>What it solves</b>He starts each day knowing what changed and what waits on him.</p>
 <h4>How it works</h4>
@@ -194,7 +219,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="alerts">
-<div class="top"><h3>10. Alerts when something breaks</h3><span class="st live">Live</span></div>
+<div class="top"><h3>11. Alerts when something breaks</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A watchdog posts to the SSG Alerts WhatsApp group when a job fails or the Mini computer goes offline.</p>
 <p><b>What it solves</b>Failures are noticed in minutes instead of days.</p>
 <h4>How it works</h4>
@@ -209,7 +234,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <h2>3 · Tools on your screen</h2>
 
 <article class="card" id="widget">
-<div class="top"><h3>11. Nik's Live Transcript</h3><span class="st live">Live</span></div>
+<div class="top"><h3>12. Nik's Live Transcript</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A web page on Nik's laptop showing what was just said in the room, as text only, with no video.</p>
 <p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
 <h4>How it works</h4>
@@ -226,7 +251,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="board">
-<div class="top"><h3>12. Threads board on the desktop</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>13. Threads board on the desktop</h3><span class="st build">Being built</span></div>
 <p><b>What it is</b>A board pinned on the desktop that lists open threads like a train-station flip board, with letters that flip into place.</p>
 <p><b>What it solves</b>Open tasks stay in view all day instead of hiding in a list.</p>
 <h4>How it works</h4>
@@ -237,11 +262,11 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Clicking a row opens that thread in Open Threads, so the board does not need to be a task editor.</li>
 <li>"Hide details" clears the board, and details return after 15 minutes or when screen sharing ends, so private items are not left showing.</li>
 </ol>
-<p class="basis"><b>Basis</b> 12/6 build spec: fixed-row layout "A" in the flip-board style is the chosen design. Shown only in a browser mockup with made-up data; no working version on Windows yet. Screen-share detection depends on a reliable signal that is not yet confirmed. Which threads are allowed on the board: still to be confirmed with the database rules.</p>
+<p class="basis"><b>Basis</b> 12/6 build spec: fixed-row layout "A" in the flip-board style is the chosen design. Shown only in a browser mockup with made-up data; no working version on Windows yet. Screen-share detection depends on a reliable signal that is not yet confirmed. Which threads are allowed on the board: still to be confirmed with the database rules. The same flip-board look now exists as the Board view inside the Open Threads app (live 12/13, see card 7); the separate pinned desktop version is still not built.</p>
 </article>
 
 <article class="card" id="companion">
-<div class="top"><h3>13. CaptureCompanion</h3><span class="st live">Live</span></div>
+<div class="top"><h3>14. CaptureCompanion</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A small floating button on the desktop that takes snips, records short clips and answers questions about the screen.</p>
 <p><b>What it solves</b>People no longer paste screenshots into Claude by hand.</p>
 <h4>How it works</h4>
@@ -255,7 +280,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="ask">
-<div class="top"><h3>14. Ask the Brain</h3><span class="st live">Live</span></div>
+<div class="top"><h3>15. Ask the Brain</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Staff ask the company memory a question inside Claude and get an answer with sources.</p>
 <p><b>What it solves</b>Nobody has to search files to find what was said or decided.</p>
 <h4>How it works</h4>
@@ -272,12 +297,12 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Open Threads at a web address with company sign-in.</li>
 <li>Try the Open Threads phone layout on a real phone.</li>
 <li>Try the Live Transcript in a real meeting on Nik's laptop.</li>
-<li>Build the Threads board.</li>
+<li>Pin the Threads board on the desktop.</li>
 <li>Read WhatsApp voice notes, Nik's included, for tasks.</li>
 <li>Set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Friday, December 11, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Sunday, December 13, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
