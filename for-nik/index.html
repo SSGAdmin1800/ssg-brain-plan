@@ -79,9 +79,10 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>An unfamiliar voice stays "Unknown", so a guest is never credited to a staff member.</li>
 <li>A person fixes start and end times, names and spellings in the app, and names unknown voices so the app knows them next time, because the computer sometimes gets these wrong.</li>
 <li>When the meeting is confirmed, the video goes to Grain, the meeting is filed in the company memory on OneDrive, and an artificial intelligence assistant writes the summary, so everyone searches one place.</li>
-<li><span class="tag build">Being built</span>Grain accepts uploads of up to 2 hours only. A longer meeting is sent to Grain as "Part One", "Part Two" and so on, split at a natural pause in speech, so no sentence is cut in half. On our side it stays one meeting with one transcript.</li>
+<li><span class="tag live">Live</span>Grain accepts uploads of up to 2 hours only. A longer meeting is sent to Grain as "Part One", "Part Two" and so on, split at a natural pause in speech, so no sentence is cut in half. On our side it stays one meeting with one transcript.</li>
+<li><span class="tag live">Live</span>The app's Share panel lists every Grain part of a split meeting, with a "Copy all Grain links" button and each part's state (ready, still processing or upload failed), so a person can see at once whether every part made it.</li>
 </ol>
-<p class="basis"><b>Basis</b> New version of the app installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). Voice naming, 10/8 test: 96% of turns named correctly; today's accuracy: unknown. The live view shows a running transcript; whether it was tested with people in the room: unknown. New version installed 12/9 evening: one Office Capture icon instead of several, a Recording light on the desktop (shows not recording, mic or camera), and a tray menu with Record now (2 hours). Meetings now go to Grain before filing, so filing uses Grain's words. The first real meeting on the new order (12/10, about 2.5 hours) was filed and is in Grain, per the 12/11 morning check. Splitting long meetings for Grain (step 7) was built and tested in the development copy on 12/10; it is not yet installed on the office computer.</p>
+<p class="basis"><b>Basis</b> New version of the app installed 12/2 per the deploy record; Michael says it went live 12/3 (not re-checked today). Voice naming, 10/8 test: 96% of turns named correctly; today's accuracy: unknown. The live view shows a running transcript; whether it was tested with people in the room: unknown. New version installed 12/9 evening: one Office Capture icon instead of several, a Recording light on the desktop (shows not recording, mic or camera), and a tray menu with Record now (2 hours). Meetings now go to Grain before filing, so filing uses Grain's words. The first real meeting on the new order (12/10, about 2.5 hours) was filed and is in Grain, per the 12/11 morning check. Splitting long meetings for Grain (step 7) was built and tested on 12/10, and installed on the office computer on 12/15 at about 7:10 PM (Michael asked for it at 6:18 PM). First real use: a 3 hour 49 minute interview on 12/15 that Grain had refused whole was sent as three parts, all three were ready in Grain, and Grain's words for the three parts were joined back into one transcript on our side. The Share panel's list of parts was added the same day. Automated tests passed: 232 for the processing steps and 395 for the app.</p>
 </article>
 
 <article class="card" id="grain">
@@ -138,6 +139,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li><span class="tag live">Live</span>Threads were loaded from the brain's Open Threads list, so there is one list, and each keeps where it came from so anyone can check it.</li>
 <li><span class="tag live">Live</span>Owners are filled in from a names list and marked "(suggested)", so nobody is blamed for a guess.</li>
 <li><span class="tag live">Live</span>Sensitive items about SSG itself go to a separate restricted store, so they stay private.</li>
+<li><span class="tag build">Being built</span>A private labelling page on the web app lets Michael mark sensitive passages (HR, pay, legal, executive, personal) in 40 sample meetings, with keyboard shortcuts so it goes fast. His answers become the test set that teaches and checks the automatic detection of private passages in meeting recordings. The aim is to hide the private parts without hiding whole meetings. Only Michael can open the page; everyone else gets "not found", so it stays private.</li>
 <li><span class="tag live">Live</span>For the six fast WhatsApp chats, Nik's direction is captured within 1 to 2 minutes, so it is not left for the hourly run.</li>
 <li><span class="tag live">Live</span>A queue hands it to a task writer, which finds the action, owner and next step. This runs every minute, 7 AM to 7 PM Eastern, since 12/7. Weekend messages are caught up on Monday.</li>
 <li><span class="tag live">Live</span>A checker compares the task with the original message, so wrong tasks are caught.</li>
@@ -146,7 +148,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li><span class="tag live">Live</span>For now, every captured task is owned by Michael until owners are confirmed, so each one has a person responsible.</li>
 <li><span class="tag live">Live</span>Since 12/7 the company database is the master copy of the list. The brain's Open Threads page is generated from it, so there is one list, not two.</li>
 </ol>
-<p class="basis"><b>Basis</b> Live since 12/7. In a replay of the same backlog, the share of items sent for review fell from 61% to 4% after a fix. 140 items were waiting for review at 3 PM on 12/7. Known gap: WhatsApp voice notes, Nik's included, are not read yet. Current count of open threads: unknown (7 AM check on 12/6: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed). Which people's instructions count: Nik only, by default. A screen to browse the list is card 7.</p>
+<p class="basis"><b>Basis</b> Live since 12/7. In a replay of the same backlog, the share of items sent for review fell from 61% to 4% after a fix. 140 items were waiting for review at 3 PM on 12/7. Known gap: WhatsApp voice notes, Nik's included, are not read yet. Current count of open threads: unknown (7 AM check on 12/6: 484 threads, 145 with a suggested owner, 339 with none, 0 confirmed). Which people's instructions count: Nik only, by default. A screen to browse the list is card 7. Private-passage labelling page: live and limited to Michael as of 12/14. Michael has not labelled any meeting yet, and automatic detection is not switched on. Michael's 12/15 definition of private: only the partners' private talk about an SSG team member's pay or performance, and Nik and Joe strategy meetings; client people, candidates and references are not private.</p>
 </article>
 
 <article class="card" id="openthreads">
@@ -160,7 +162,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>"My work" shows up to 5 of the most time-sensitive items (overdue, due today, waiting 7 or more days, due this week), so the urgent things are on top.</li>
 <li>The Now item has buttons: Done, Stale, Snooze, Waiting on (Nik, Joe or client), Note, and Change owner / Confirm owner. Owners can only be Michael, Elisheva or Aviva, so every task has a real person.</li>
 <li>Every action is recorded with who did it and when, and has Undo, so mistakes can be reversed and traced.</li>
-<li>Restricted threads are shown only to executives (Michael, Nik), because they are private.</li>
+<li>Restricted threads are shown only to executives (Michael, Nik and Joe), because they are private.</li>
 <li>On a phone, the app shows one column of large rows you can tap. The Now item has Done, Stale and "More actions" buttons. That button opens a panel from the bottom of the screen with Done, Stale, Snooze, Waiting on, Note, Confirm owner and Change owner. Undo sits just above the bottom edge, and a Focus / Inbox switch is at the top. It can be added to the phone's home screen with an SSG icon. This is so Michael can use it on his phone.</li>
 <li><span class="tag live">Live</span>New Board view, next to Focus and Inbox: one row per hiring loop or client or topic, so the whole picture fits on one screen.</li>
 <li><span class="tag live">Live</span>Each row shows its most urgent open thread, the owner, who we are waiting on and the due date, ranked by urgency, so the most pressing rows come first.</li>
@@ -168,10 +170,19 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li><span class="tag live">Live</span>The Board refreshes every minute and flips only the rows that changed, so it stays current without jumping around.</li>
 <li><span class="tag live">Live</span>On a phone the Board is one column. Tapping a row opens that thread in Focus, so you can act on it.</li>
 <li><span class="tag live">Live</span>One-tap close replaces Done, then Confirm close. "Done" means we did it. "Stale" means it is no longer relevant or was overtaken. Either closes the thread at once, so there is no second step.</li>
+<li><span class="tag live">Live</span>Since 12/14, Michael and Joe can act on private threads too (Nik sees them and stays view-only): mark done or stale, mark waiting on Nik, Joe or the client, and add a note. Before, a private thread could not be closed, so it stayed open for good.</li>
+<li><span class="tag live">Live</span>Michael or Joe can also press "Unrestrict" on a thread that was marked private by mistake. That makes it visible to the team, so a wrong label no longer hides work.</li>
+<li><span class="tag live">Live</span>A note typed on a private thread is kept in the private store, never in the shared history, so private words do not leak to the team.</li>
+<li><span class="tag live">Live</span>Every one of these actions, Unrestrict included, can be undone, so a slip is easy to reverse.</li>
+<li><span class="tag live">Live</span>A cause of wrong labels is fixed: the name of a calendar block (for example a partners' time block) no longer makes a client booking private, so fewer threads are hidden by mistake.</li>
+<li><span class="tag live">Live</span>Since 12/14 the Focus, Inbox and Board pages use words, not icons. Icons stay only where they replace a word and are clearer: back, close and search. This follows Michael's rule, because the icons were unclear. On the Board, each row's check icon is now a "Close" button.</li>
 <li><span class="tag live">Live</span>Undo stays for about 7 seconds after a close, so a slip is easy to reverse.</li>
-<li><span class="tag live">Live</span>Only the thread's owner or an executive can close. Everyone else gets "Suggest close", so the owner decides. Nik stays view-only.</li>
+<li><span class="tag live">Live</span>Since 12/15 (Michael's decision), any staff member using the app (Michael, Elisheva, Aviva, and the executives too) can close any thread they can see with Done or Stale, whether or not they own it, so nobody has to wait for the owner. It closes at once, is logged, and has about 7 seconds of Undo. The "Suggest close" button is gone from every screen. Closes the system itself suggests now appear only in the "Probably stale" list, where a person picks Stale or Keep. Private threads stay executives-only. Nik stays view-only.</li>
+<li><span class="tag live">Live</span>A "Threads for:" switcher on Inbox and My work (Me, Michael, Elisheva, Aviva, Unassigned, Everyone) lets anyone open another person's full list and close items there, so one person can clear another's backlog. Private threads stay executives-only.</li>
+<li><span class="tag live">Live</span>Buttons respond instantly: Done, Stale, Keep, Snooze, Waiting on and Change owner show the change at once while the save happens in the background, so the app feels fast. If a save fails, the row comes back with a Retry button, so nothing is silently lost.</li>
+<li><span class="tag live">Live</span>On a computer screen the item panel in Inbox now stays in view while you scroll the list, so you no longer scroll back up to act.</li>
 </ol>
-<p class="basis"><b>Basis</b> Installed on the office computer 12/9 at about 11:00 AM; owner buttons added 5:39 PM. Checked running 12/9 at 10:30 PM. Tested: 630 threads, 763 groupings, 0 restricted items shown to non-executive views. Actions were tested on a test copy only and have not yet been used on real threads. Phone layout installed on the office computer 12/10 at about 8:27 PM. Desktop and tablet look exactly as before (40 of 40 screen comparisons identical). Phone layout tested in a simulated phone browser (38 checks passed); not yet tried on a real iPhone or Android phone. Works on the office network only. Board and one-tap close installed on the office computer 12/13 at about 4:20 PM (owner column fix at about 4:30 PM). Database change applied 12/13 at about 4:16 PM. Automated tests passed (app 93 checks, web 82, click-through 36), plus a live read-only check. Not yet used on real threads by staff. Elisheva and Aviva own no threads in the live data yet, so their filters are empty. Focus and Inbox still show some owner names from outside staff; only the Board hides them.</p>
+<p class="basis"><b>Basis</b> Installed on the office computer 12/9 at about 11:00 AM; owner buttons added 5:39 PM. Checked running 12/9 at 10:30 PM. Tested: 630 threads, 763 groupings, 0 restricted items shown to non-executive views. Actions were first tested on a test copy only; the only use on a real thread so far is the 12/14 check below. Phone layout installed on the office computer 12/10 at about 8:27 PM. Desktop and tablet look exactly as before (40 of 40 screen comparisons identical). Phone layout tested in a simulated phone browser (38 checks passed); not yet tried on a real iPhone or Android phone. Works on the office network only. Board and one-tap close installed on the office computer 12/13 at about 4:20 PM (owner column fix at about 4:30 PM). Database change applied 12/13 at about 4:16 PM. Automated tests passed (app 93 checks, web 82, click-through 36), plus a live read-only check. Not yet used on real threads by staff. Elisheva and Aviva own no threads in the live data yet, so their filters are empty. Focus and Inbox still show some owner names from outside staff; only the Board hides them. Private-thread actions and Unrestrict: deployed 12/14 at about 12:10 AM to both the web app and the office-network app. Checked live: 83 private threads, all actionable by executives, 0 shown to non-executives. One wrongly private thread was unrestricted and closed. Words instead of icons: deployed 12/14 at about 9:20 AM to both; live checks passed. 12/15 changes, deployed to the web version only (card 8), not stated for the office-network copy: anyone-can-close deployed at about 11:15 AM; checked live that no "Suggest" text appears on any page, and that Elisheva and Aviva can close all 560 open threads they see. The "Threads for:" switcher was deployed at about 11:37 AM; checked live that the lists match the database exactly (for example Michael 237, Unassigned 129, Everyone 366 open threads). Instant buttons and the fixed item panel were deployed at about 1:31 PM and tested on a live read-only view: 28 checks passed.</p>
 </article>
 
 <article class="card" id="openthreads-web">
@@ -184,7 +195,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Executives see restricted threads, Michael, Elisheva and Aviva can act, and Nik can view, so each person gets only what suits their role.</li>
 <li>It runs on Michael's server, so the office computer does not need to be on.</li>
 </ol>
-<p class="basis"><b>Basis</b> The server part has been running since the evening of 12/9, and sign-in was tested against a stand-in for Microsoft. The web address is up: threads.smrtgrp.com sends you to a page titled "Open Threads - sign in", which shows the Microsoft sign-in (checked 12/11 10:35 PM). Two things remain before staff can use it: (a) Michael adds the database keys to the server (until then, a signed-in person sees "Couldn't load threads"); (b) a real Microsoft sign-in test. Nobody has used it from start to finish, so it is not Live. The office-network app stays on until a real sign-in works. The phone layout was also installed on the server version on 12/10.</p>
+<p class="basis"><b>Basis</b> The server part has been running since the evening of 12/9, and sign-in was tested against a stand-in for Microsoft. The web address is up: threads.smrtgrp.com sends you to a page titled "Open Threads - sign in", which shows the Microsoft sign-in (checked 12/11 10:35 PM). The database keys are now on the server, and the 12/14 live data checks ran on this version. One thing remains before staff can use it: a real Microsoft sign-in test by a staff member. Nobody has used it from start to finish, so it is not Live. The office-network app stays on until a real sign-in works. The phone layout was also installed on the server version on 12/10. The 12/14 changes in card 7 (private-thread actions, words instead of icons) were deployed to this web version too. Whether staff now use it from start to finish: unknown.</p>
 </article>
 
 <article class="card" id="stale">
@@ -200,22 +211,25 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Every automatic close can be undone from the review page, in the "Went stale" list. An undone one is never closed again on the same evidence, so it does not keep coming back.</li>
 <li>Restricted threads are never touched, because they are private.</li>
 <li>The 11 PM brief has a line listing what went stale, so Michael sees what changed.</li>
+<li><span class="tag live">Live</span>Since 12/15 at about 1:30 PM, a thread whose whole point was a date (an event or a deadline) is marked Stale once that date is 2 or more days past and nothing happened on it after the date, because the date has made it pointless. The reason quotes the date and the line it came from. Less certain ones get the "probably stale" tag instead. It has the same Undo as other automatic closes.</li>
 </ol>
-<p class="basis"><b>Basis</b> Turned on 12/13 at about 4:40 PM. First run over the whole list: 546 open threads checked, 13 closed as stale, 22 tagged "probably stale". All 13 closed ones were checked by hand against the sources: 13 of 13 correct. In a sample of 30 (the 13 plus 17 of the tags), 26 were really overtaken. It is built to miss rather than wrongly close, so many stale threads are probably still open (not measured). Running automatically since; last checked 12/13 at about 5:03 PM with no errors.</p>
+<p class="basis"><b>Basis</b> Turned on 12/13 at about 4:40 PM. First run over the whole list: 546 open threads checked, 13 closed as stale, 22 tagged "probably stale". All 13 closed ones were checked by hand against the sources: 13 of 13 correct. In a sample of 30 (the 13 plus 17 of the tags), 26 were really overtaken. It is built to miss rather than wrongly close, so many stale threads are probably still open (not measured). Running automatically since; last checked 12/13 at about 5:03 PM with no errors. Date-based closing, first run 12/15: 2 threads closed and 2 tagged "probably stale"; all 4 were checked and judged correct.</p>
 </article>
 
 <article class="card" id="briefs">
 <div class="top"><h3>10. Briefs for Michael</h3><span class="st live">Live</span></div>
-<p><b>What it is</b>Michael gets a short WhatsApp brief at 11 PM for the next day, and an update at 7 AM.</p>
-<p><b>What it solves</b>He starts each day knowing what changed and what waits on him.</p>
+<p><b>What it is</b>Michael gets a brief at 11 PM for the next day, and a WhatsApp update at 7 AM. The 11 PM brief now lives on a page in the Open Threads web app.</p>
+<p><b>What it solves</b>He starts each day knowing what changed and what waits on him. A long brief is easier to read on a page than in a chat.</p>
 <h4>How it works</h4>
 <ol>
 <li>At 11 PM the assistant reads tomorrow's calendar and mail, the open threads and the day's work, so the brief is current.</li>
 <li>It writes short bullets in plain words, because he reads on his phone.</li>
 <li>Suggested owners are labelled "(suggested)", so guesses are not read as fact.</li>
+<li><span class="tag live">Live</span>The brief is saved in a "Briefs" tab in the Inbox of the Open Threads web app. Only Michael can open that tab, so the brief stays private to him.</li>
+<li><span class="tag live">Live</span>The WhatsApp message is now one line with a link. The link opens straight to that day's brief after Microsoft sign-in, so he does not scroll through a long chat.</li>
 <li>At 7 AM a second message says what moved on each project and asks at most two quick questions.</li>
 </ol>
-<p class="basis"><b>Basis</b> Both ran on schedule: 11:02 PM on 12/5 and 7:01 AM on 12/6. A brief for Nik: none yet (a brief for every person is planned for February to March).</p>
+<p class="basis"><b>Basis</b> WhatsApp briefs ran on schedule: 11:02 PM on 12/5 and 7:01 AM on 12/6. The web page and one-line message were built and checked on the morning of 12/14. The first real nightly run on the new way happened on 12/14 at about 11:03 PM: the brief was saved in the Briefs tab and the one-line WhatsApp message with the link was sent. Whether Michael opened it himself: unknown. A brief for Nik: none yet (a brief for every person is planned for February to March).</p>
 </article>
 
 <article class="card" id="alerts">
@@ -294,15 +308,14 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 
 <h2>Coming next</h2>
 <div class="next"><ul>
-<li>Open Threads at a web address with company sign-in.</li>
-<li>Try the Open Threads phone layout on a real phone.</li>
-<li>Try the Live Transcript in a real meeting on Nik's laptop.</li>
-<li>Pin the Threads board on the desktop.</li>
-<li>Read WhatsApp voice notes, Nik's included, for tasks.</li>
-<li>Set up Zoom so online meetings record with video.</li>
+<li>Finish Open Threads at a web address with company sign-in: a real sign-in test, then first use by staff.</li>
+<li>Have Michael open a brief on the web page, so we know he reads it there.</li>
+<li>Michael labels the 40 sample meetings, then automatic hiding of private passages can be switched on.</li>
+<li>Try the Open Threads phone layout on a real phone, and the Live Transcript in a real meeting on Nik's laptop.</li>
+<li>Still to do: pin the Threads board on the desktop, read WhatsApp voice notes for tasks, and set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Sunday, December 13, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Tuesday, December 15, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
