@@ -46,8 +46,8 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <body>
 <header><div class="in">
 <h1>What we've built - for Nik</h1>
-<p class="headline">For your information, nothing needed from you: 12 things are live, 1 is being built, 2 are planned.</p>
-<div class="count"><span class="st live">12 Live</span><span class="st build">1 Being built</span><span class="st plan">2 Planned</span></div>
+<p class="headline">For your information, nothing needed from you: 13 things are live, 1 is being built, 2 are planned.</p>
+<div class="count"><span class="st live">13 Live</span><span class="st build">1 Being built</span><span class="st plan">2 Planned</span></div>
 </div></header>
 <main>
 
@@ -204,12 +204,32 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>The new layout shows cards with "Now" (the thread's next step) and "Then" (the next open thread on the same matter), plus a departures-style board and search, so the next action is clear at a glance.</li>
 <li><span class="tag live">Live</span>Since 12/18 the new layout has no separate Search link; the search box at the top right opens the results.</li>
 <li><span class="tag live">Live</span>Since 12/18 Settings has a "Downloads &amp; setup" row: the CaptureCompanion installer (the newest version; 0.6.1 since 12/19), its setup guide, and a guide that lets other AI assistants (Hermes, Claude) read the company memory.</li>
+<li><span class="tag live">Live</span>20 Dec: 311 of 323 open or waiting thread titles were rewritten short (typical length 116 characters down to 42), because Nik reads on a phone. Every thread now has a one-line Source, and 95 link straight to the original email, meeting or recording, so anyone can check where it came from. A checker held back 11 rewrites it doubted, so nothing inaccurate went in. Every rewrite can be undone.</li>
+<li><span class="tag live">Live</span>20 Dec: each thread shows one "Now" line (for example "Waiting on ... to ..."), and repeated labels and footers are removed, so each fact appears once. Next steps were rewritten on 262 threads so they no longer repeat the title; the checker held back 32.</li>
+<li><span class="tag live">Live</span>20 Dec: staff can rename a thread, add plain-text details, and switch a thread to Restricted themselves. Each change has Undo and a line in the thread's history, so it can be reversed and traced. A renamed title is never overwritten by automatic capture, so a person's wording stays.</li>
+<li><span class="tag live">Live</span>20 Dec: in search (Classic, New and Asana layouts, on computer and phone), an "Ask the Brain" button under the thread results fetches matching company-memory notes and client files, each with a short snippet, read inside the app. The Brain is asked only when the button is pressed, so nothing is searched needlessly. Staff never see executive-only items; this was tested with a staff identity and an executive identity, so private material stays private.</li>
 </ol>
-<p class="basis"><b>Basis</b> Real Microsoft 365 sign-ins by staff are recorded in the web app's own sign-in records: Michael 8 sign-ins from 12/13 to 12/17, Elisheva 6 sign-ins from 12/14 to 12/17. Elisheva closed about 30 threads through it from 12/15 to 12/17; Michael closed about 35 on the evening of 12/17. Nik's and Aviva's use: unknown. The office-network app (card 7) still runs alongside. The 12/14 and later changes in card 7 were deployed to this web version too. New layout live 12/17 at 9:33 PM; the deployed check passed. Real use of the new layout by Michael: unknown. Search link removed: live 12/18 at about 10 AM. Downloads &amp; setup row: deployed 12/18 at about 12:45 PM; 9 examples from the guide were run against the live system. Not yet tested: the Claude Code setup steps, and a signed-in click-through of the Settings row.</p>
+<p class="basis"><b>Basis</b> Real Microsoft 365 sign-ins by staff are recorded in the web app's own sign-in records: Michael 8 sign-ins from 12/13 to 12/17, Elisheva 6 sign-ins from 12/14 to 12/17. Elisheva closed about 30 threads through it from 12/15 to 12/17; Michael closed about 35 on the evening of 12/17. Nik's and Aviva's use: unknown. The office-network app (card 7) still runs alongside. The 12/14 and later changes in card 7 were deployed to this web version too. New layout live 12/17 at 9:33 PM; the deployed check passed. Real use of the new layout by Michael: unknown. Search link removed: live 12/18 at about 10 AM. Downloads &amp; setup row: deployed 12/18 at about 12:45 PM; 9 examples from the guide were run against the live system. Not yet tested: the Claude Code setup steps, and a signed-in click-through of the Settings row. Short titles, one "Now" line, renaming and Ask the Brain: checked live on the web app 20 Dec; Ask the Brain also tested with a staff and an executive identity. Brain search exists on the web app only, not on the office-network app. Not yet tested with a real Microsoft sign-in on a real iPhone.</p>
+</article>
+
+<article class="card" id="asana-layout">
+<div class="top"><h3>9. Open Threads in an Asana-style layout</h3><span class="st live">Live</span></div>
+<p><b>What it is</b>A third layout of the web app that looks like Asana. Each person chooses it in Settings &gt; Version &gt; Asana, and switches back the same way.</p>
+<p><b>What it solves</b>Nik and staff already know Asana, and Asana is being retired. Open Threads replaces it, so people keep a layout they know.</p>
+<h4>How it works</h4>
+<ol>
+<li>Clients and topics show as projects, because that is how Asana users look for work.</li>
+<li>"My tasks" groups work as Recently assigned, Do today, Upcoming and Do later, and can be shown as a list, a board or a calendar, so each person picks the view they like.</li>
+<li>Tapping a task opens a detail panel (a sheet from the bottom on a phone), so the task can be read and acted on without leaving the page.</li>
+<li>On a phone, swiping left on a task marks it done, because it is the quickest way to close one.</li>
+<li>Done, Stale, Snooze, Waiting on, Note, Change owner and Hide save for real, with Undo, so a slip can be reversed.</li>
+<li>Not yet built: adding tasks, subtasks or sections; changing due dates by dragging; and moving a task between hiring loops (the layout says it is read-only for that).</li>
+</ol>
+<p class="basis"><b>Basis</b> Checked live on the web app 20 Dec 2026: the site goes to Microsoft sign-in and serves the Asana layout; builder report at 5:13 PM. Not yet tested with a real Microsoft sign-in on a real iPhone. Real use by staff: unknown.</p>
 </article>
 
 <article class="card" id="stale">
-<div class="top"><h3>9. Old threads close themselves when overtaken</h3><span class="st live">Live</span></div>
+<div class="top"><h3>10. Old threads close themselves when overtaken</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Tasks that a later step has clearly made unnecessary are marked Stale automatically.</p>
 <p><b>What it solves</b>The open list fills with tasks already handled another way. Example: "Will we reimburse the trip?" stays open after the reimbursement was paid.</p>
 <h4>How it works</h4>
@@ -221,13 +241,14 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <li>Every automatic close can be undone from the review page, in the "Went stale" list. An undone one is never closed again on the same evidence, so it does not keep coming back.</li>
 <li>Restricted threads are never touched, because they are private.</li>
 <li>The 11 PM brief has a line listing what went stale, so Michael sees what changed.</li>
+<li><span class="tag build">Being built</span>New "ball in their court" rule, deployed 20 Dec: when the other side says they will handle it, capture closes the thread, marked "Closed by Capture" with the quote and an Undo, because the next move is theirs. It has closed 0 threads so far (3 possible cases, none clear-cut). Its first real run is Monday 21 Dec at 7 AM. Not proven yet.</li>
 <li><span class="tag live">Live</span>Since 12/15 at about 1:30 PM, a thread whose whole point was a date (an event or a deadline) is marked Stale once that date is 2 or more days past and nothing happened on it after the date, because the date has made it pointless. The reason quotes the date and the line it came from. Less certain ones get the "probably stale" tag instead. It has the same Undo as other automatic closes.</li>
 </ol>
 <p class="basis"><b>Basis</b> Turned on 12/13 at about 4:40 PM. First run over the whole list: 546 open threads checked, 13 closed as stale, 22 tagged "probably stale". All 13 closed ones were checked by hand against the sources: 13 of 13 correct. In a sample of 30 (the 13 plus 17 of the tags), 26 were really overtaken. It is built to miss rather than wrongly close, so many stale threads are probably still open (not measured). Running automatically since; last checked 12/13 at about 5:03 PM with no errors. Date-based closing, first run 12/15: 2 threads closed and 2 tagged "probably stale"; all 4 were checked and judged correct.</p>
 </article>
 
 <article class="card" id="briefs">
-<div class="top"><h3>10. Briefs for Michael</h3><span class="st live">Live</span></div>
+<div class="top"><h3>11. Briefs for Michael</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Michael gets a brief at 11 PM for the next day, and a WhatsApp update at 7 AM. The 11 PM brief now lives on a page in the Open Threads web app.</p>
 <p><b>What it solves</b>He starts each day knowing what changed and what waits on him. A long brief is easier to read on a page than in a chat.</p>
 <h4>How it works</h4>
@@ -243,7 +264,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="alerts">
-<div class="top"><h3>11. Alerts when something breaks</h3><span class="st live">Live</span></div>
+<div class="top"><h3>12. Alerts when something breaks</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A watchdog posts to the SSG Alerts WhatsApp group when a job fails or the Mini computer goes offline.</p>
 <p><b>What it solves</b>Failures are noticed in minutes instead of days.</p>
 <h4>How it works</h4>
@@ -258,7 +279,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <h2>3 · Tools on your screen</h2>
 
 <article class="card" id="widget">
-<div class="top"><h3>12. Nik's Live Transcript</h3><span class="st live">Live</span></div>
+<div class="top"><h3>13. Nik's Live Transcript</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A web page on Nik's laptop showing what was just said in the room, as text only, with no video.</p>
 <p><b>What it solves</b>Nik can glance back at what was just said without interrupting the meeting.</p>
 <h4>How it works</h4>
@@ -275,7 +296,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="board">
-<div class="top"><h3>13. Threads board on the desktop</h3><span class="st build">Being built</span></div>
+<div class="top"><h3>14. Threads board on the desktop</h3><span class="st build">Being built</span></div>
 <p><b>What it is</b>A board pinned on the desktop that lists open threads like a train-station flip board, with letters that flip into place.</p>
 <p><b>What it solves</b>Open tasks stay in view all day instead of hiding in a list.</p>
 <h4>How it works</h4>
@@ -290,7 +311,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="companion">
-<div class="top"><h3>14. CaptureCompanion</h3><span class="st live">Live</span></div>
+<div class="top"><h3>15. CaptureCompanion</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>A small floating button on the desktop that takes snips, records short clips and answers questions about the screen.</p>
 <p><b>What it solves</b>People no longer paste screenshots into Claude by hand.</p>
 <h4>How it works</h4>
@@ -305,7 +326,7 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 </article>
 
 <article class="card" id="ask">
-<div class="top"><h3>15. Ask the Brain</h3><span class="st live">Live</span></div>
+<div class="top"><h3>16. Ask the Brain</h3><span class="st live">Live</span></div>
 <p><b>What it is</b>Staff ask the company memory a question inside Claude and get an answer with sources.</p>
 <p><b>What it solves</b>Nobody has to search files to find what was said or decided.</p>
 <h4>How it works</h4>
@@ -323,12 +344,13 @@ footer{margin:22px 4px 0;color:var(--muted);font-size:14px}
 <div class="next"><ul>
 <li>Switch on automatic hiding of private passages (Michael finished labelling the sample meetings 12/15).</li>
 <li>First staff member connects their own AI assistant with an agent key.</li>
-<li>Try the Open Threads phone layout on a real phone, and the Live Transcript in a real meeting on Nik's laptop.</li>
+<li>Try the Asana layout and Brain search on a real phone with a real sign-in; also the Live Transcript in a real meeting on Nik's laptop.</li>
+<li>Asana layout: adding tasks and editing due dates.</li>
 <li>Open Threads: show the next two steps on each thread card, from SSG's written processes (design done, nothing built yet).</li>
 <li>Still to do: pin the Threads board on the desktop, read WhatsApp voice notes for tasks, and set up Zoom so online meetings record with video.</li>
 </ul></div>
 
-<footer>Last updated: Saturday, December 19, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
+<footer>Last updated: Sunday, December 20, 2026, 10:30 PM Eastern. Statuses come from files and checks dated in each Basis line; anything not checked is marked unknown.</footer>
 </main>
 </body>
 </html>
